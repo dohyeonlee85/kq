@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LEE DOHYEON · KQ MD Proposal</title>
+<meta name="description" content="가격은 그대로, 기록이 더해진다 · 기존 MD 5종 베리에이션 제안">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LEE DOHYEON · KQ MD Proposal">
+<meta property="og:description" content="가격은 그대로, 기록이 더해진다 · 기존 MD 5종 베리에이션 제안">
+<meta property="og:url" content="https://lee-dohyeon-kq.pages.dev/md-proposal/">
+<meta property="og:image" content="https://lee-dohyeon-kq.pages.dev/md-proposal/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* IP 덱 v5 톤 통일 · Pretendard 800/600/400 · 포인트 #1F4FD8
+   기본 = 1280×720 캔버스 / 가로(≥1200×600) = 한 쪽씩 / 그 외 = 세로 스크롤 / 인쇄 제외 */
+:root{--ink:#111;--sub:#555;--mute:#8a8a8a;--line:#dedede;--soft:#f4f5f7;--acc:#1F4FD8;--acc-soft:#eef2fd;--k:1}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:18px;font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+b,strong{font-weight:600}
+.acc{color:var(--acc)}
+
+/* ── 쪽 공통 ── */
+.slide{position:relative;width:1280px;height:720px;padding:36px 64px 52px;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex:none}
+.chip-sec{font-size:13px;font-weight:600;letter-spacing:.04em;border:1px solid var(--ink);padding:4px 12px;border-radius:999px}
+.chip-sec.acc{border-color:var(--acc);color:var(--acc)}
+.sec-r{font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.04em}
+.ttl{font-size:40px;font-weight:800;line-height:1.22;letter-spacing:-.03em;margin-bottom:8px}
+.lead{color:var(--sub);font-size:18px;margin-bottom:22px}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.foot{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;font-size:13px;color:var(--sub);font-weight:600;letter-spacing:.03em}
+.foot .pg{font-variant-numeric:tabular-nums}
+.foot .pg b{color:var(--ink)}
+.cap{font-size:13px;color:var(--sub);margin-top:6px}
+.note{color:var(--sub);border-left:2px solid var(--ink);padding:1px 0 1px 12px;font-size:15px}
+.tag{font-size:13px;font-weight:600;color:var(--sub);margin-bottom:6px;letter-spacing:.02em}
+.card{border:1px solid var(--line);padding:18px 20px;min-width:0;background:#fff}
+.card h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px;line-height:1.3}
+.card p{font-size:16px;color:var(--sub)}
+.card.t1{border:2px solid var(--ink)}
+.card.t2{border:2px solid var(--acc);background:var(--acc-soft)}
+.card.t2 .tag,.card.t2 h3{color:var(--acc)}
+.card.fill{background:var(--soft);border-color:var(--soft)}
+.g2,.g3,.g4,.g5{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
+.jumps{display:flex;gap:10px;flex-wrap:wrap}
+.jump{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--acc);text-decoration:none;border:1px solid var(--acc);padding:6px 14px;border-radius:999px;background:#fff}
+.jump:hover{background:var(--acc);color:#fff}
+.num{border-top:2px solid var(--ink);padding-top:12px;min-width:0}
+.num .n{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:6px}
+.num .d{font-size:16px;color:var(--sub)}
+.num.a{border-top-color:var(--acc)}.num.a .n{color:var(--acc)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;flex:1;min-height:0}
+
+/* 표 */
+.cmp{width:100%;border-collapse:collapse;font-size:16px}
+.cmp th,.cmp td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-size:13px;color:var(--sub);font-weight:600;border-bottom:1px solid var(--ink);padding-top:0}
+.cmp td.k{font-weight:600;white-space:nowrap}
+.cmp tr.hl td{background:var(--acc-soft)}
+.cmp tr.hl td.k{color:var(--acc)}
+.cmp td.x{border-left:2px solid var(--acc);background:var(--acc-soft)}
+
+/* 01 표지 */
+#p01{padding:0;color:#fff;background:#0b0f1c}
+#p01 .cv{position:absolute;inset:0}
+#p01 .cv img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
+#p01 .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,26,.92) 0%,rgba(8,12,26,.72) 36%,rgba(8,12,26,0) 64%)}
+#p01 .in{position:relative;z-index:1;padding:36px 64px;display:flex;flex-direction:column;height:100%}
+#p01 .chip-sec{border-color:rgba(255,255,255,.7)}
+#p01 .sec-r{color:rgba(255,255,255,.85)}
+#p01 .eyebrow{font-size:15px;font-weight:600;letter-spacing:.06em;color:#9fb6ff;margin-top:22px}
+#p01 h1{font-size:60px;font-weight:800;line-height:1.12;letter-spacing:-.035em;margin-top:12px;display:flex;align-items:stretch;gap:20px}
+#p01 h1::before{content:"";width:8px;background:var(--acc);flex:none}
+#p01 .sub{font-size:20px;font-weight:600;margin-top:14px;color:rgba(255,255,255,.92)}
+#p01 .by{margin-top:auto;font-size:15px;font-weight:600;letter-spacing:.03em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#p01 .foot{color:rgba(255,255,255,.85);z-index:1}
+#p01 .foot .pg b{color:#fff}
+
+/* 03 현황 */
+.fact{border-top:2px solid var(--ink);padding-top:10px;min-width:0}
+.fact .tag{margin-bottom:2px}
+.fact p{font-size:16px}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:0;align-items:center;font-size:15px;margin-bottom:6px}
+.conv span{padding:7px 10px;background:var(--soft)}
+.conv span.to{background:var(--acc-soft);color:var(--acc);font-weight:600}
+.conv i{font-style:normal;text-align:center;color:var(--acc);font-weight:800}
+
+/* 서비스 페이지 */
+.svh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.svh .eng{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.svh .copy{font-size:18px;color:var(--sub)}
+.svh .copy b{color:var(--acc)}
+.svg{display:grid;grid-template-columns:268px minmax(0,1fr);gap:28px;flex:1;min-height:0}
+.mock{aspect-ratio:4/5;background:var(--soft);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mock img{width:100%;height:100%;object-fit:contain;display:block;position:relative;z-index:1}
+.mock .slot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;color:var(--mute);text-align:center;padding:10px}
+.mock .slot b{font-size:14px;color:var(--sub)}
+.mdc{margin-top:12px}
+.mdc .tag{margin-bottom:4px}
+.mdc ul{margin:0;padding-left:18px;font-size:15px}
+.mdc li{margin:2px 0}
+.rcol{min-width:0;display:flex;flex-direction:column}
+.cmp.vs{font-size:15px;margin-bottom:10px}
+.cmp.vs th,.cmp.vs td{padding:7px 10px}
+.cmp.vs td.k{width:96px;color:var(--sub)}
+.cmp.vs td.x{font-weight:600}
+.pt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;margin-bottom:10px}
+.pt .lb{font-weight:600;color:var(--acc);margin-right:4px}
+.pt span.s{border:1px solid var(--line);padding:4px 10px}
+.pt span.s.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.pt i{font-style:normal;color:var(--acc);font-weight:800}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--ink);flex:none}
+.tabs button{appearance:none;border:0;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--sub);padding:8px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.panel{padding-top:10px;font-size:15px;display:none}
+.panel.on{display:block}
+.panel h4{display:none;margin:0 0 6px;font-size:15px;color:var(--acc)}
+dl.spec{display:grid;grid-template-columns:110px minmax(0,1fr);margin:0;row-gap:5px;column-gap:12px}
+dl.spec dt{font-weight:600;color:var(--sub)}
+dl.spec dd{margin:0}
+.cmp.rk{font-size:15px}
+.cmp.rk th,.cmp.rk td{padding:6px 10px}
+.cmp.rk td.k{width:180px;white-space:normal}
+.eff ul{margin:0 0 8px;padding-left:18px}
+.kpi{display:flex;gap:8px;flex-wrap:wrap}
+.kpi span{font-size:14px;font-weight:600;border:1px solid var(--acc);color:var(--acc);padding:4px 10px;border-radius:999px}
+.star{font-size:13px;font-weight:600;background:var(--acc);color:#fff;padding:3px 10px;border-radius:999px;align-self:center}
+
+/* 12 아티스트 */
+.pics{display:flex;flex-direction:column;gap:10px}
+.pics img{width:100%;height:auto;display:block}
+
+/* 13 로드맵 */
+.rank{display:grid;grid-template-columns:44px minmax(0,1fr) 220px;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rank .r{font-size:26px;font-weight:800}
+.rank.one .r,.rank.one b{color:var(--acc)}
+.rank .w{font-weight:600}
+.rank .s{color:var(--sub);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:18px}
+.steps>div{border-top:3px solid var(--ink);padding:10px 14px 0 0;position:relative}
+.steps>div.a{border-top-color:var(--acc)}
+.steps .t{font-size:13px;font-weight:600;color:var(--sub)}
+.steps h3{font-size:19px;font-weight:600;margin:2px 0}
+.steps p{font-size:15px;color:var(--sub)}
+
+/* 15 출처 */
+.src ol{margin:0;padding-left:22px;columns:2;column-gap:36px;font-size:15px}
+.src li{margin:0 0 10px;break-inside:avoid}
+.src a{color:var(--acc);word-break:break-all;font-size:13px}
+
+/* 내비 (기본 숨김) */
+.nav,.prog{display:none}
+
+/* ── 화면: 가로(≥1200×600) = 한 쪽씩 ── */
+@media screen and (orientation:landscape) and (min-width:1200px) and (min-height:600px){
+  html,body{height:100%;overflow:hidden;background:#e9ebef}
+  .deck{position:fixed;inset:0}
+  .slide{position:absolute;left:50%;top:calc(50% - 30px);transform:translate(-50%,-50%) scale(var(--k));display:none;box-shadow:0 2px 24px rgba(0,0,0,.08)}
+  .slide.on{display:flex}
+  .nav{display:flex;position:fixed;left:50%;bottom:12px;transform:translateX(-50%);gap:4px;align-items:center;z-index:5;background:rgba(255,255,255,.95);border:1px solid var(--line);padding:4px 8px;border-radius:999px;font-size:14px;font-weight:600;color:var(--sub)}
+  .nav span{min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
+  .nav button{appearance:none;border:0;background:transparent;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center}
+  .nav button:hover{background:var(--soft)}
+  .nav button:focus-visible{outline:2px solid var(--acc)}
+  .nav button:disabled{opacity:.3;cursor:default}
+  .prog{display:block;position:fixed;left:0;top:0;height:3px;background:var(--acc);z-index:5;transition:width .25s}
+}
+
+/* ── 화면: 세로·소형 = 세로 스크롤 ── */
+@media screen and (orientation:portrait),screen and (max-width:1199px),screen and (max-height:599px){
+  html,body{font-size:17px}
+  .slide,#p01{width:auto;height:auto;padding:28px 22px 52px;overflow:visible;border-bottom:10px solid var(--soft)}
+  .ttl{font-size:clamp(28px,5.6vw,36px)}
+  .lead{font-size:17px;margin-bottom:18px}
+  .g3,.g4,.g5,.side,.svg,.steps{grid-template-columns:minmax(0,1fr)!important}
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .foot{left:22px;right:22px;bottom:16px}
+  #p01{padding:0;display:flex;flex-direction:column}
+  #p01 .in{padding:24px 22px 20px;height:auto}
+  #p01 .by{margin-top:18px}
+  #p01 h1{font-size:clamp(34px,8vw,52px)}
+  #p01 .cv{position:relative;order:2;inset:auto}
+  #p01 .cv img{height:auto}
+  #p01 .cv::after{display:none}
+  #p01 .foot{position:static;order:3;padding:14px 22px;color:var(--sub);background:#fff}
+  #p01 .foot .pg b{color:var(--ink)}
+  .svh .eng{font-size:clamp(28px,6vw,36px)}
+  .mock{max-width:420px;width:100%}
+  /* 탭 → 전부 펼침 */
+  .tabs{display:none}
+  .panel{display:block!important;padding:14px 0 4px;border-top:1px solid var(--line);margin-top:8px}
+  .panel h4{display:block}
+  dl.spec{grid-template-columns:96px minmax(0,1fr)}
+  /* 표 → 카드 */
+  .cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:auto!important}
+  .cmp thead{display:none}
+  .cmp tr{border-bottom:1px solid var(--ink);padding:10px 0}
+  .cmp td{border:0;padding:3px 0!important;white-space:normal!important}
+  .cmp td.k{font-size:16px}
+  .cmp td[data-l]::before{content:attr(data-l)" · ";font-weight:600;font-size:13px;color:var(--sub)}
+  .cmp td.x{padding:4px 10px!important;margin-top:4px}
+  .cmp td.x[data-l]::before{color:var(--acc)}
+  .cmp tr.hl td{background:none}
+  .cmp tr.hl{background:var(--acc-soft);padding:10px}
+  .rank{grid-template-columns:36px minmax(0,1fr)}
+  .rank .s{grid-column:2}
+  .steps>div{padding:12px 0 14px}
+  .src ol{columns:1}
+  .conv{grid-template-columns:minmax(0,1fr)}
+  .conv i{transform:rotate(90deg);height:22px}
+}
+@media screen and (max-width:420px){
+  html,body{font-size:16px}
+  .card p,.fact p,.cmp,.panel,.rank{font-size:15px}
+  .num .n{font-size:44px}
+}
+@page{size:1280px 720px;margin:0}
+@media print{.nav,.prog{display:none!important}html,body{margin:0;padding:0;background:#fff}.deck{padding:0!important;margin:0!important}.slide{display:flex!important;position:relative!important;transform:none!important;left:auto!important;top:auto!important;box-shadow:none!important;margin:0!important;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.slide:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<main class="deck">
+
+<!-- 01 표지 -->
+<section class="slide" id="p01">
+  <div class="cv"><img src="images/cover_artist.jpg" alt="공연장 전경"></div>
+  <div class="in">
+    <div class="sbar"><span class="chip-sec">MD PROPOSAL</span><span class="sec-r">KQ ENTERTAINMENT · MD사업팀</span></div>
+    <p class="eyebrow">기존 MD 5종 베리에이션안</p>
+    <h1>FAN SPECIAL GOODS<br>&amp; EXPERIENCE</h1>
+    <p class="sub">가격은 그대로, 기록이 더해진다</p>
+    <p class="by">LEE DOHYEON · 2026.12</p>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>01</b> / 15</span></div>
+</section>
+
+<!-- 02 한눈에 보기 -->
+<section class="slide" id="p02">
+  <div class="sbar"><span class="chip-sec">SUMMARY</span><span class="sec-r">한눈에 보기</span></div>
+  <h2 class="ttl">새로 만들지 않고, <span class="acc">기존 MD를 틀어서</span> 유지한다</h2>
+  <p class="lead">앨범 · 투어 MD · ATINY ZONE · 시즌그리팅 · 멤버십 키트에 기록 · 인증 · 한정 요소만 추가</p>
+  <div class="body">
+    <div class="g4" style="margin-bottom:22px">
+      <div class="num"><div class="n">0</div><div class="d">신규 MD 개발</div></div>
+      <div class="num"><div class="n">0</div><div class="d">기존 상품 가격 인상</div></div>
+      <div class="num"><div class="n">0</div><div class="d">신규 촬영 일정</div></div>
+      <div class="num a"><div class="n">1</div><div class="d">유료 추가 · 주문 제작(재고 0)</div></div>
+    </div>
+    <div class="card t2" style="margin-bottom:18px">
+      <div class="tag">1순위</div>
+      <h3>OFFICIAL LIVE MEMORY — 공연 후 매출 구간 신설</h3>
+      <p>무료 디지털 기록 + 유료 회차 포토 세트 · 재고 0 · 2027 [ZERO TO ALL] 인천 1회차 파일럿</p>
+    </div>
+    <div class="jumps">
+      <a class="jump" href="#p05">① BEHIND THE TRACK</a>
+      <a class="jump" href="#p06">② LIVE MEMORY</a>
+      <a class="jump" href="#p07">③ TOUR SECRET DRAW</a>
+      <a class="jump" href="#p08">④ SECRET YEAR</a>
+      <a class="jump" href="#p09">⑤ PRIVATE SIGNAL</a>
+    </div>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>02</b> / 15</span></div>
+</section>
+
+<!-- 03 현재 기반 · 원칙 -->
+<section class="slide" id="p03">
+  <div class="sbar"><span class="chip-sec">BASE</span><span class="sec-r">현재 기반 · 베리에이션 원칙</span></div>
+  <h2 class="ttl">이미 있는 인프라 위에서 시작한다</h2>
+  <p class="lead">신규 플랫폼 개발 없이 TOKTOQ 인증 · 현장 부스 · 전용 판매 체계를 그대로 활용</p>
+  <div class="body side">
+    <div class="g3" style="align-content:start;row-gap:20px">
+      <div class="fact"><div class="tag">팬 플랫폼</div><p>TOKTOQ · b.stage 기반, 2023-07 출시</p></div>
+      <div class="fact"><div class="tag">멤버십</div><p>ATINY · roady 각 ₩20,000 / 1년</p></div>
+      <div class="fact"><div class="tag">현장 부스</div><p>ATINY ZONE · 본인 · 멤버십 확인 후 참여</p></div>
+      <div class="fact"><div class="tag">전용 판매</div><p>TOKTOQ SHOP 사전 주문 → 현장 수령</p></div>
+      <div class="fact"><div class="tag">메시지 · 라이브</div><p>프롬 유료 메시지 · TOKTOQ POP</p></div>
+      <div class="fact"><div class="tag">멤버십 키트</div><p>가입 후 1회 구매, 가입 후 1~2개월 내 판매</p></div>
+      <p class="note" style="grid-column:1/-1">2026 팬미팅 DAWN:26 혜택 범위 혼선 → 신규안은 이용 자격 · 채널 · 범위를 판매 전 표로 고지</p>
+    </div>
+    <div>
+      <div class="tag">현재 → 제안</div>
+      <div class="conv"><span>사전 생산 투어 MD</span><i>→</i><span class="to">공연 후 주문 제작</span></div>
+      <div class="conv"><span>부스 특전 지급</span><i>→</i><span class="to">도시 한정 + 스탬프</span></div>
+      <div class="conv"><span>구매 시점 소비</span><i>→</i><span class="to">12개월 순차 공개</span></div>
+      <div class="conv"><span>무료 공개 비하인드</span><i>→</i><span class="to">구매자 전용 추가분</span></div>
+      <div class="conv" style="margin-bottom:16px"><span>실물 키트</span><i>→</i><span class="to">키트 + 기념 음성</span></div>
+      <div class="tag">원칙</div>
+      <ul class="dot" style="font-size:15px">
+        <li>기존 상품 가격 유지</li>
+        <li>신규 촬영 없음, 기존 촬영분 활용</li>
+        <li>프롬 · POP과 겹치는 기능 제외</li>
+        <li>유료 구매자 / 회원 혜택 구분</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>03</b> / 15</span></div>
+</section>
+
+<!-- 04 5종 맵 -->
+<section class="slide" id="p04">
+  <div class="sbar"><span class="chip-sec">MAP</span><span class="sec-r">5종 맵</span></div>
+  <h2 class="ttl">5종 모두 <span class="acc">기존 MD가 베이스</span></h2>
+  <p class="lead">추가되는 것은 인쇄물 · QR 1종과 기존 인증 연결뿐</p>
+  <div class="body">
+    <table class="cmp">
+      <thead><tr><th>서비스</th><th>베이스 MD</th><th>추가 실물</th><th>추가 서비스</th><th>가격 변동</th><th>신규 촬영</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><a href="#p05">① BEHIND THE TRACK</a></td><td data-l="베이스">앨범</td><td data-l="실물">트랙 노트 카드</td><td data-l="서비스">데모 · 커멘터리</td><td data-l="가격">없음</td><td data-l="촬영">없음</td></tr>
+        <tr class="hl"><td class="k"><a href="#p06">② LIVE MEMORY ★</a></td><td data-l="베이스">투어 포토 MD</td><td data-l="실물">회차 포토 세트</td><td data-l="서비스">디지털 메모리 카드</td><td data-l="가격"><b>신규 유료 옵션</b></td><td data-l="촬영">없음</td></tr>
+        <tr><td class="k"><a href="#p07">③ TOUR SECRET DRAW</a></td><td data-l="베이스">ATINY ZONE 특전</td><td data-l="실물">도시 한정 포토카드</td><td data-l="서비스">도시 스탬프 · 배지</td><td data-l="가격">없음(무료)</td><td data-l="촬영">없음</td></tr>
+        <tr><td class="k"><a href="#p08">④ SECRET YEAR</a></td><td data-l="베이스">시즌그리팅</td><td data-l="실물">QR 인쇄</td><td data-l="서비스">월별 B컷 공개</td><td data-l="가격">없음</td><td data-l="촬영">없음</td></tr>
+        <tr><td class="k"><a href="#p09">⑤ PRIVATE SIGNAL</a></td><td data-l="베이스">멤버십 키트</td><td data-l="실물">SIGNAL CARD</td><td data-l="서비스">기념 음성</td><td data-l="가격">없음</td><td data-l="촬영">녹음만</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>04</b> / 15</span></div>
+</section>
+
+<!-- 05 BEHIND THE TRACK -->
+<section class="slide" id="p05">
+  <div class="sbar"><span class="chip-sec">① ALBUM</span><span class="sec-r">주관 MD사업팀 · 협업 음반제작 · 플랫폼운영 · 디자인</span></div>
+  <div class="svh"><h2 class="eng">BEHIND THE TRACK</h2><p class="copy"><b>Every track has a note.</b> 곡마다 남겨진 작업 노트</p></div>
+  <div class="body svg">
+    <div>
+      <div class="mock"><img src="images/md_01_tracknote.jpg" alt="트랙 노트 카드 목업" onerror="this.remove()"><div class="slot"><b>md_01_tracknote.jpg</b>엽서형 노트 카드 + QR 카드</div></div>
+      <div class="mdc"><div class="tag">MD 구성</div><ul><li>트랙 노트 카드 × 트랙 수</li><li>인증 QR 카드 1매</li></ul></div>
+    </div>
+    <div class="rcol">
+      <table class="cmp vs"><thead><tr><th></th><th>현재 진행 방식</th><th>제안</th></tr></thead><tbody>
+        <tr><td class="k">구성</td><td data-l="현재">포토북 · 랜덤 포토카드 중심</td><td class="x" data-l="제안">기존 유지 + 트랙 노트 카드 동봉</td></tr>
+        <tr><td class="k">비하인드</td><td data-l="현재">공식 채널 무료 공개</td><td class="x" data-l="제안">무료 유지 + 구매자 전용 데모</td></tr>
+        <tr><td class="k">인증</td><td data-l="현재">없음</td><td class="x" data-l="제안">QR → TOKTOQ 1회 등록</td></tr>
+      </tbody></table>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true">상품 SPEC</button><button role="tab" aria-selected="false">서비스 SPEC</button><button role="tab" aria-selected="false">리스크 · 회피</button><button role="tab" aria-selected="false">기대효과</button>
+      </div>
+      <div class="panel on" role="tabpanel"><h4>상품 SPEC</h4><dl class="spec">
+        <dt>규격</dt><dd>100×148mm · 300g 아트지 · 양면 · 무광 코팅</dd>
+        <dt>앞면</dt><dd>트랙명 · 크레딧 · 작업 메모(손글씨 스캔)</dd>
+        <dt>뒷면</dt><dd>곡 콘셉트 한 줄 + 공통 QR</dd>
+        <dt>적용</dt><dd>앨범 전 버전 공통</dd></dl></div>
+      <div class="panel" role="tabpanel"><h4>서비스 SPEC</h4><dl class="spec">
+        <dt>콘텐츠</dt><dd>트랙별 데모 30~60초 + 멤버 음성 커멘터리 1~2분</dd>
+        <dt>열람</dt><dd>스트리밍 전용 · 다운로드 불가</dd>
+        <dt>자격</dt><dd>코드 1개 = 1계정</dd>
+        <dt>기간</dt><dd>발매 후 12개월</dd></dl></div>
+      <div class="panel" role="tabpanel"><h4>리스크 · 회피</h4><table class="cmp rk"><tbody>
+        <tr><td class="k">데모 유출</td><td data-l="회피">스트리밍 전용 · 계정 워터마크</td></tr>
+        <tr><td class="k">제작자 권리</td><td data-l="회피">공개 가능 트랙만 선별 · 미승인은 메모 카드만</td></tr>
+        <tr><td class="k">원가 상승</td><td data-l="회피">인쇄물 1세트 한정 · 기존 발주 합산</td></tr>
+        <tr><td class="k">무료분과 혼동</td><td data-l="회피">판매 페이지에 무료 / 구매자 전용 구분</td></tr>
+      </tbody></table></div>
+      <div class="panel eff" role="tabpanel"><h4>기대효과</h4><ul><li>앨범 체감 가치 상승</li><li>중복 구매 없는 소장 이유</li><li>구매자 데이터 확보</li></ul><div class="kpi"><span>코드 등록률</span><span>데모 완주율</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>05</b> / 15</span></div>
+</section>
+
+<!-- 06 LIVE MEMORY -->
+<section class="slide" id="p06">
+  <div class="sbar"><span class="chip-sec acc">② TOUR · 1순위</span><span class="sec-r">주관 MD사업팀 · 협업 공연팀 · 플랫폼운영 · 법무 · 디자인</span></div>
+  <div class="svh"><h2 class="eng">OFFICIAL LIVE MEMORY</h2><span class="star">★ 1순위</span><p class="copy"><b>Your night, on record.</b> 내가 본 그날의 공식 기록</p></div>
+  <div class="body svg">
+    <div>
+      <div class="mock"><img src="images/md_02_livememory.jpg" alt="라이브 메모리 포토 세트 목업" onerror="this.remove()"><div class="slot"><b>md_02_livememory.jpg</b>4×6 인화 세트 + 관람 카드</div></div>
+      <div class="mdc"><div class="tag">MD 구성 · PHOTO SET</div><ul><li>회차 공식 컷 4×6 인화 8매</li><li>개인 관람 카드 1매</li><li>슬리브 + 회차 인쇄 봉투</li></ul></div>
+    </div>
+    <div class="rcol">
+      <table class="cmp vs"><thead><tr><th></th><th>현재 진행 방식</th><th>제안</th></tr></thead><tbody>
+        <tr><td class="k">판매 시점</td><td data-l="현재">공연 전 · 현장 판매</td><td class="x" data-l="제안">기존 유지 + 공연 후 주문 제작</td></tr>
+        <tr><td class="k">사진</td><td data-l="현재">공식 SNS 무료 공개</td><td class="x" data-l="제안">무료 유지 + 회차 컷 실물 제작</td></tr>
+        <tr><td class="k">개인화</td><td data-l="현재">없음</td><td class="x" data-l="제안">관람일 · 도시 · 회차 인쇄</td></tr>
+        <tr><td class="k">재고</td><td data-l="현재">사전 생산</td><td class="x" data-l="제안">주문 제작 · 재고 0</td></tr>
+      </tbody></table>
+      <div class="pt"><span class="lb">2단 구조</span><span class="s">관람 인증</span><i>→</i><span class="s">무료 디지털 기록</span><i>→</i><span class="s on">유료 PHOTO SET</span></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true">상품 SPEC</button><button role="tab" aria-selected="false">서비스 SPEC</button><button role="tab" aria-selected="false">리스크 · 회피</button><button role="tab" aria-selected="false">기대효과</button>
+      </div>
+      <div class="panel on" role="tabpanel"><h4>상품 SPEC</h4><dl class="spec">
+        <dt>인화</dt><dd>4×6in(102×152mm) · 유광</dd>
+        <dt>관람 카드</dt><dd>55×85mm · 400g · 공연명 박 인쇄</dd>
+        <dt>판매</dt><dd>KQ SHOP · 공연 후 14일 주문 · 마감 후 순차 배송</dd>
+        <dt>참고가(안)</dt><dd>KRW 25,000~30,000 · 내부 원가 검토 필요</dd></dl></div>
+      <div class="panel" role="tabpanel"><h4>서비스 SPEC</h4><dl class="spec">
+        <dt>인증</dt><dd>국내 예매 정보 연동 / 해외 티켓 이미지 수동 검수</dd>
+        <dt>무료 제공</dt><dd>디지털 메모리 카드(1080×1920) + 회차 공식 컷 3장</dd>
+        <dt>누적</dt><dd>동일 투어 다회 관람 시 개인 투어 아카이브 합산</dd>
+        <dt>파일럿</dt><dd>2027 [ZERO TO ALL] 인천 1회차</dd></dl></div>
+      <div class="panel" role="tabpanel"><h4>리스크 · 회피</h4><table class="cmp rk"><tbody>
+        <tr><td class="k">사진 유료화 반발</td><td data-l="회피">디지털 기록 무료 · 실물만 유료</td></tr>
+        <tr><td class="k">관객 초상권</td><td data-l="회피">무대 중심 컷 · 객석 식별 컷 제외</td></tr>
+        <tr><td class="k">사진 저작권</td><td data-l="회피">촬영 계약에 MD 제작 권리 포함</td></tr>
+        <tr><td class="k">해외 인증 불만</td><td data-l="회피">국가별 인증 방식 · 일정 사전 고지</td></tr>
+        <tr><td class="k">제작 지연</td><td data-l="회피">템플릿 사전 확정 · 회차 컷만 교체</td></tr>
+      </tbody></table></div>
+      <div class="panel eff" role="tabpanel"><h4>기대효과</h4><ul><li>공연 후 매출 구간 신설 · 재고 리스크 0</li><li>다회 관람 재구매</li><li>관람 데이터 확보</li></ul><div class="kpi"><span>무료 인증률</span><span>유료 전환율</span><span>다회 관람자 비율</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>06</b> / 15</span></div>
+</section>
+
+<!-- 07 TOUR SECRET DRAW -->
+<section class="slide" id="p07">
+  <div class="sbar"><span class="chip-sec">③ TOUR · 현장</span><span class="sec-r">주관 MD사업팀 · 협업 공연팀 · 팬마케팅 · 플랫폼운영</span></div>
+  <div class="svh"><h2 class="eng">TOUR SECRET DRAW</h2><p class="copy"><b>Only here, only tonight.</b> 그 도시, 그날에만</p></div>
+  <div class="body svg">
+    <div>
+      <div class="mock"><img src="images/md_03_draw.jpg" alt="도시 한정 포토카드 목업" onerror="this.remove()"><div class="slot"><b>md_03_draw.jpg</b>포토카드 + 스탬프 앱 화면</div></div>
+      <div class="mdc"><div class="tag">MD 구성</div><ul><li>도시 한정 포토카드 1매(랜덤)</li><li>LUCKY 교환 단체 포토카드 세트</li></ul></div>
+    </div>
+    <div class="rcol">
+      <table class="cmp vs"><thead><tr><th></th><th>현재 진행 방식</th><th>제안</th></tr></thead><tbody>
+        <tr><td class="k">참여</td><td data-l="현재">멤버십 확인 + SNS 인증</td><td class="x" data-l="제안">동일 유지</td></tr>
+        <tr><td class="k">특전</td><td data-l="현재">부스 특전 지급</td><td class="x" data-l="제안">도시 한정 디자인 + LUCKY</td></tr>
+        <tr><td class="k">기록</td><td data-l="현재">없음</td><td class="x" data-l="제안">직원 스캔 → TOKTOQ 도시 스탬프</td></tr>
+      </tbody></table>
+      <div class="pt"><span class="lb">스탬프 흐름</span><span class="s">부스 인증</span><i>→</i><span class="s">직원 QR 스캔</span><i>→</i><span class="s">도시 스탬프</span><i>→</i><span class="s on">2도시+ 배지</span></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true">상품 SPEC</button><button role="tab" aria-selected="false">서비스 SPEC</button><button role="tab" aria-selected="false">리스크 · 회피</button><button role="tab" aria-selected="false">기대효과</button>
+      </div>
+      <div class="panel on" role="tabpanel"><h4>상품 SPEC</h4><dl class="spec">
+        <dt>포토카드</dt><dd>55×85mm · 양면 · 도시명 · 공연일 인쇄</dd>
+        <dt>디자인</dt><dd>도시별 멤버 8종 + LUCKY 1종</dd>
+        <dt>LUCKY 교환</dt><dd>단체 포토카드 5매</dd>
+        <dt>확률 · 수량</dt><dd>부스 공지 사전 공개</dd></dl></div>
+      <div class="panel" role="tabpanel"><h4>서비스 SPEC</h4><dl class="spec">
+        <dt>스탬프</dt><dd>직원이 팬 멤버십 QR 스캔 → 외부 유출 원천 차단</dd>
+        <dt>배지</dt><dd>2개 도시 이상 기본 · 3개 도시 이상 상위</dd>
+        <dt>참여</dt><dd>1인 1일 1회 · 무료</dd></dl></div>
+      <div class="panel" role="tabpanel"><h4>리스크 · 회피</h4><table class="cmp rk"><tbody>
+        <tr><td class="k">업계 표준과 동일 인식</td><td data-l="회피">도시 한정 + 투어 누적 기록으로 차별화</td></tr>
+        <tr><td class="k">현장 혼잡</td><td data-l="회피">기존 ATINY ZONE 동선 · 인력 사용</td></tr>
+        <tr><td class="k">확률 불신 · 사행성</td><td data-l="회피">확률 사전 공개 · 무료 · 구매 연동 금지</td></tr>
+        <tr><td class="k">해외 공연 차이</td><td data-l="회피">도시별 운영 여부 사전 공지</td></tr>
+      </tbody></table></div>
+      <div class="panel eff" role="tabpanel"><h4>기대효과</h4><ul><li>기존 부스 운영비 내 다도시 관람 동기</li><li>멤버십 가입 · 유지 유인</li></ul><div class="kpi"><span>부스 참여 수</span><span>다도시 스탬프 비율</span><span>멤버십 갱신율</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>07</b> / 15</span></div>
+</section>
+
+<!-- 08 SECRET YEAR -->
+<section class="slide" id="p08">
+  <div class="sbar"><span class="chip-sec">④ SEASON'S GREETINGS</span><span class="sec-r">주관 MD사업팀 · 협업 콘텐츠제작 · 플랫폼운영 · 디자인</span></div>
+  <div class="svh"><h2 class="eng">SECRET YEAR</h2><p class="copy"><b>One secret, every month.</b> 달마다 열리는 한 장</p></div>
+  <div class="body svg">
+    <div>
+      <div class="mock"><img src="images/md_04_secretyear.jpg" alt="캘린더 QR 목업" onerror="this.remove()"><div class="slot"><b>md_04_secretyear.jpg</b>캘린더 페이지 + QR</div></div>
+      <div class="mdc"><div class="tag">MD 구성</div><ul><li>기존 캘린더 월별 히든 데이 + QR</li><li>시리얼 카드 1매 · 부자재 추가 없음</li></ul></div>
+    </div>
+    <div class="rcol">
+      <table class="cmp vs"><thead><tr><th></th><th>현재 진행 방식</th><th>제안</th></tr></thead><tbody>
+        <tr><td class="k">구성</td><td data-l="현재">캘린더 · 다이어리 · 포토카드 등</td><td class="x" data-l="제안">기존 구성 유지</td></tr>
+        <tr><td class="k">활용 기간</td><td data-l="현재">구매 시점 소비</td><td class="x" data-l="제안">12개월 순차 공개</td></tr>
+        <tr><td class="k">회원 혜택</td><td data-l="현재">멤버십 콘텐츠 별도</td><td class="x" data-l="제안">구매 + 멤버십 이중 조건</td></tr>
+      </tbody></table>
+      <div class="pt"><span class="lb">12개월</span><span class="s on">1</span><span class="s">2</span><span class="s">3</span><span class="s">4</span><span class="s">5</span><span class="s">6</span><span class="s">7</span><span class="s">8</span><span class="s">9</span><span class="s">10</span><span class="s">11</span><span class="s">12</span></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true">상품 SPEC</button><button role="tab" aria-selected="false">서비스 SPEC</button><button role="tab" aria-selected="false">리스크 · 회피</button><button role="tab" aria-selected="false">기대효과</button>
+      </div>
+      <div class="panel on" role="tabpanel"><h4>상품 SPEC</h4><dl class="spec">
+        <dt>월별 페이지</dt><dd>하단 QR 1개 + 히든 데이 아이콘</dd>
+        <dt>시리얼</dt><dd>패키지 내 등록용 카드 1매</dd>
+        <dt>원가</dt><dd>인쇄 데이터만 추가</dd></dl></div>
+      <div class="panel" role="tabpanel"><h4>서비스 SPEC</h4><dl class="spec">
+        <dt>공개</dt><dd>월 1회 · 총 12회</dd>
+        <dt>회원</dt><dd>회차당 멤버별 미공개 B컷 1장(시즌그리팅 촬영분)</dd>
+        <dt>비회원 구매자</dt><dd>회차당 단체 B컷 1장</dd>
+        <dt>조건</dt><dd>시리얼 등록 + 멤버십 유효</dd></dl></div>
+      <div class="panel" role="tabpanel"><h4>리스크 · 회피</h4><table class="cmp rk"><tbody>
+        <tr><td class="k">멤버십 콘텐츠 중복</td><td data-l="회피">시즌그리팅 촬영분만 사용 · 분리 운영</td></tr>
+        <tr><td class="k">비회원 불만</td><td data-l="회피">단체 컷 제공 · 차등 사전 고지</td></tr>
+        <tr><td class="k">제작 부담</td><td data-l="회피">신규 촬영 없이 B컷 선별</td></tr>
+        <tr><td class="k">유출</td><td data-l="회피">계정 인증 · 개인 워터마크</td></tr>
+      </tbody></table></div>
+      <div class="panel eff" role="tabpanel"><h4>기대효과</h4><ul><li>시즌그리팅 연중 활용</li><li>월 1회 TOKTOQ 재방문</li><li>멤버십 갱신 유도</li></ul><div class="kpi"><span>시리얼 등록률</span><span>월별 열람 유지율</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>08</b> / 15</span></div>
+</section>
+
+<!-- 09 PRIVATE SIGNAL -->
+<section class="slide" id="p09">
+  <div class="sbar"><span class="chip-sec">⑤ MEMBERSHIP</span><span class="sec-r">주관 MD사업팀 · 협업 팬마케팅 · 아티스트매니지먼트 · 플랫폼운영</span></div>
+  <div class="svh"><h2 class="eng">MEMBER'S PRIVATE SIGNAL</h2><p class="copy"><b>A voice that came with your kit.</b> 키트와 함께 도착한 목소리</p></div>
+  <div class="body svg">
+    <div>
+      <div class="mock"><img src="images/md_05_signal.jpg" alt="SIGNAL CARD 목업" onerror="this.remove()"><div class="slot"><b>md_05_signal.jpg</b>멤버십 카드형 음성 QR</div></div>
+      <div class="mdc"><div class="tag">MD 구성</div><ul><li>SIGNAL CARD 1매(멤버 8종 랜덤)</li><li>전 멤버 음성 열람 QR</li></ul></div>
+    </div>
+    <div class="rcol">
+      <table class="cmp vs"><thead><tr><th></th><th>현재 진행 방식</th><th>제안</th></tr></thead><tbody>
+        <tr><td class="k">메시지</td><td data-l="현재">프롬 유료 메시지 · POP 라이브</td><td class="x" data-l="제안">변경 없음</td></tr>
+        <tr><td class="k">키트</td><td data-l="현재">실물 키트 1회 구매</td><td class="x" data-l="제안">기존 키트 + 음성 카드 1매</td></tr>
+        <tr><td class="k">음성</td><td data-l="현재">정기 콘텐츠 없음</td><td class="x" data-l="제안">기수 기념 1회성 음성</td></tr>
+      </tbody></table>
+      <div class="pt"><span class="lb">프롬과 구분</span><span class="s">프롬 · 정기 · 유료 구독</span><i>≠</i><span class="s on">SIGNAL · 1회성 · 키트 포함</span></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true">상품 SPEC</button><button role="tab" aria-selected="false">서비스 SPEC</button><button role="tab" aria-selected="false">리스크 · 회피</button><button role="tab" aria-selected="false">기대효과</button>
+      </div>
+      <div class="panel on" role="tabpanel"><h4>상품 SPEC</h4><dl class="spec">
+        <dt>규격</dt><dd>86×54mm(멤버십 카드 크기) · PVC 또는 400g 지류</dd>
+        <dt>디자인</dt><dd>멤버별 8종 · 랜덤 동봉</dd>
+        <dt>QR</dt><dd>키트 공통 · 1계정 1회 등록</dd></dl></div>
+      <div class="panel" role="tabpanel"><h4>서비스 SPEC</h4><dl class="spec">
+        <dt>음성</dt><dd>멤버별 30초 × 8 · 카드 무관 전원 열람</dd>
+        <dt>녹음</dt><dd>키트 촬영일 동시 진행</dd>
+        <dt>열람</dt><dd>멤버십 유효 기간</dd></dl></div>
+      <div class="panel" role="tabpanel"><h4>리스크 · 회피</h4><table class="cmp rk"><tbody>
+        <tr><td class="k">프롬과 경쟁</td><td data-l="회피">1회성 기념 음성 한정 · 정기 메시지 미제공</td></tr>
+        <tr><td class="k">멤버 일정 부담</td><td data-l="회피">키트 촬영일 동시 녹음</td></tr>
+        <tr><td class="k">랜덤 불만</td><td data-l="회피">카드만 랜덤 · 음성 전원 공개</td></tr>
+        <tr><td class="k">키트 원가</td><td data-l="회피">카드 1매 수준 한정</td></tr>
+      </tbody></table></div>
+      <div class="panel eff" role="tabpanel"><h4>기대효과</h4><ul><li>키트 구매 이유 추가</li><li>유료 메시지 매출 보호</li><li>갱신 시점 체감 혜택 상승</li></ul><div class="kpi"><span>키트 구매율</span><span>QR 등록률</span><span>다음 기수 갱신율</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>09</b> / 15</span></div>
+</section>
+
+<!-- 10 리스크 · 효과 종합 -->
+<section class="slide" id="p10">
+  <div class="sbar"><span class="chip-sec">RISK · EFFECT</span><span class="sec-r">리스크 · 효과 종합</span></div>
+  <h2 class="ttl">리스크는 <span class="acc">기존 체계 안에서</span> 막는다</h2>
+  <p class="lead">5종 핵심 리스크 1줄 · 회피 1줄 · 측정 지표</p>
+  <div class="body">
+    <table class="cmp">
+      <thead><tr><th>서비스</th><th>핵심 리스크</th><th>회피방안</th><th>기대효과</th><th>지표</th></tr></thead>
+      <tbody>
+        <tr><td class="k">BEHIND THE TRACK</td><td data-l="리스크">데모 유출 · 권리</td><td data-l="회피">스트리밍 전용 · 공개 가능 트랙만</td><td data-l="효과">앨범 체감 가치 상승</td><td data-l="지표">코드 등록률</td></tr>
+        <tr class="hl"><td class="k">LIVE MEMORY ★</td><td data-l="리스크">사진 유료화 반발</td><td data-l="회피">디지털 무료 · 실물만 유료</td><td data-l="효과">공연 후 매출 · 재고 0</td><td data-l="지표">유료 전환율</td></tr>
+        <tr><td class="k">TOUR SECRET DRAW</td><td data-l="리스크">업계 표준과 동일 인식</td><td data-l="회피">도시 한정 + 누적 스탬프</td><td data-l="효과">다도시 관람 동기</td><td data-l="지표">다도시 스탬프 비율</td></tr>
+        <tr><td class="k">SECRET YEAR</td><td data-l="리스크">멤버십 콘텐츠 중복</td><td data-l="회피">시즌그리팅 촬영분만 사용</td><td data-l="효과">연중 재방문</td><td data-l="지표">월별 열람 유지율</td></tr>
+        <tr><td class="k">PRIVATE SIGNAL</td><td data-l="리스크">프롬과 경쟁</td><td data-l="회피">1회성 기념 음성 한정</td><td data-l="효과">키트 구매 이유 추가</td><td data-l="지표">다음 기수 갱신율</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>10</b> / 15</span></div>
+</section>
+
+<!-- 11 운영 기준 비교 -->
+<section class="slide" id="p11">
+  <div class="sbar"><span class="chip-sec">COMPARE</span><span class="sec-r">운영 기준 비교</span></div>
+  <h2 class="ttl">혜택 범위는 <span class="acc">판매 전에 표로</span> 고지한다</h2>
+  <p class="lead">이용 자격 · 채널 · 운영 주체를 서비스별로 확정</p>
+  <div class="body">
+    <table class="cmp">
+      <thead><tr><th>서비스</th><th>이용 자격</th><th>판매 · 제공 채널</th><th>기존 인프라</th><th>가격</th></tr></thead>
+      <tbody>
+        <tr><td class="k">BEHIND THE TRACK</td><td data-l="자격">앨범 구매자</td><td data-l="채널">앨범 동봉 → TOKTOQ</td><td data-l="인프라">TOKTOQ 코드 등록</td><td data-l="가격">기존 앨범가</td></tr>
+        <tr class="hl"><td class="k">LIVE MEMORY ★</td><td data-l="자격">관람 인증자</td><td data-l="채널">TOKTOQ(무료) · KQ SHOP(유료)</td><td data-l="인프라">예매 데이터 · TOKTOQ</td><td data-l="가격">참고가(안) 25,000~30,000</td></tr>
+        <tr><td class="k">TOUR SECRET DRAW</td><td data-l="자격">당일 관람 + 멤버십</td><td data-l="채널">ATINY ZONE 현장</td><td data-l="인프라">부스 인증 · 현장 수령</td><td data-l="가격">무료</td></tr>
+        <tr><td class="k">SECRET YEAR</td><td data-l="자격">구매자(단체) / 구매자+회원(멤버별)</td><td data-l="채널">시즌그리팅 QR → TOKTOQ</td><td data-l="인프라">TOKTOQ 회원 인증</td><td data-l="가격">기존 시즌그리팅가</td></tr>
+        <tr><td class="k">PRIVATE SIGNAL</td><td data-l="자격">멤버십 키트 구매자</td><td data-l="채널">키트 동봉 → TOKTOQ</td><td data-l="인프라">TOKTOQ 회원 메뉴</td><td data-l="가격">기존 키트가</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>11</b> / 15</span></div>
+</section>
+
+<!-- 12 ATEEZ / xikers -->
+<section class="slide" id="p12">
+  <div class="sbar"><span class="chip-sec">ARTIST</span><span class="sec-r">ATEEZ / xikers 적용</span></div>
+  <h2 class="ttl">같은 구조, <span class="acc">규모는 아티스트별로</span></h2>
+  <p class="lead">xikers는 공개 횟수 · 적용 공연을 줄여 시작 → 수요 확인 후 확대</p>
+  <div class="body side" style="grid-template-columns:minmax(0,1fr) 300px">
+    <table class="cmp" style="align-self:start">
+      <thead><tr><th>서비스</th><th>ATEEZ</th><th>xikers</th></tr></thead>
+      <tbody>
+        <tr><td class="k">BEHIND THE TRACK</td><td data-l="ATEEZ">세계관 · 퍼포먼스 메모</td><td class="x" data-l="xikers">안무 · 멤버 창작 메모</td></tr>
+        <tr><td class="k">LIVE MEMORY</td><td data-l="ATEEZ">글로벌 투어 도시별</td><td class="x" data-l="xikers">국내 공연 우선</td></tr>
+        <tr><td class="k">TOUR SECRET DRAW</td><td data-l="ATEEZ">투어 도시 한정</td><td class="x" data-l="xikers">공연별 한정</td></tr>
+        <tr><td class="k">SECRET YEAR</td><td data-l="ATEEZ">8인 × 월 1회 · 12회</td><td class="x" data-l="xikers">10인 × 격월 · 6회</td></tr>
+        <tr><td class="k">PRIVATE SIGNAL</td><td data-l="ATEEZ">8종</td><td class="x" data-l="xikers">10종</td></tr>
+      </tbody>
+    </table>
+    <div class="pics">
+      <img src="images/part1_ateez.jpg" alt="ATEEZ 단체 사진">
+      <img src="images/part3_xikers.jpg" alt="xikers 단체 사진">
+    </div>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>12</b> / 15</span></div>
+</section>
+
+<!-- 13 우선순위 · 로드맵 -->
+<section class="slide" id="p13">
+  <div class="sbar"><span class="chip-sec">ROADMAP</span><span class="sec-r">우선순위 · 로드맵</span></div>
+  <h2 class="ttl">인천 1회차에서 <span class="acc">검증하고 확대</span>한다</h2>
+  <div class="body" style="margin-top:6px">
+    <div class="rank one"><span class="r">1</span><span><b class="w">LIVE MEMORY</b> <span class="s">— 신규 매출 구간이 생기는 유일한 항목 · 재고 0</span></span><span class="s">2027-01 인천 파일럿</span></div>
+    <div class="rank"><span class="r">2</span><span><b class="w">TOUR SECRET DRAW</b> <span class="s">— 기존 부스 운영비 내 즉시 적용</span></span><span class="s">2027 투어 해외 구간</span></div>
+    <div class="rank"><span class="r">3</span><span><b class="w">SECRET YEAR</b> <span class="s">— 인쇄 데이터만 추가</span></span><span class="s">차기 시즌그리팅</span></div>
+    <div class="rank"><span class="r">4</span><span><b class="w">PRIVATE SIGNAL</b> <span class="s">— 키트 일정 연동</span></span><span class="s">차기 멤버십 기수</span></div>
+    <div class="rank"><span class="r">5</span><span><b class="w">BEHIND THE TRACK</b> <span class="s">— 트랙별 권리 확인 선행</span></span><span class="s">권리 확인 후 차기 앨범</span></div>
+    <div class="steps">
+      <div><div class="t">STEP 1</div><h3>검증</h3><p>촬영 권리 · 예매 연동 · TOKTOQ 기능</p></div>
+      <div class="a"><div class="t">STEP 2</div><h3>파일럿</h3><p>인천 1회차 LIVE MEMORY</p></div>
+      <div><div class="t">STEP 3</div><h3>평가</h3><p>인증률 · 전환율 · 혼잡도</p></div>
+      <div><div class="t">STEP 4</div><h3>확대</h3><p>해외 도시 · xikers 공연</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>13</b> / 15</span></div>
+</section>
+
+<!-- 14 확인 사항 · 결론 -->
+<section class="slide" id="p14">
+  <div class="sbar"><span class="chip-sec">NEXT</span><span class="sec-r">확인 사항 · 결론</span></div>
+  <h2 class="ttl">실행 전 <span class="acc">5가지</span>만 확인하면 된다</h2>
+  <div class="body side" style="margin-top:12px">
+    <div>
+      <div class="rank"><span class="r">1</span><span>공연 촬영 계약 내 MD 제작 사용 권리</span></div>
+      <div class="rank"><span class="r">2</span><span>예매처 데이터 연동 범위 · 해외 인증 방식</span></div>
+      <div class="rank"><span class="r">3</span><span>TOKTOQ(b.stage) 시리얼 등록 · 스탬프 기능</span></div>
+      <div class="rank"><span class="r">4</span><span>실제 구성 대비 추가 인쇄물 원가</span></div>
+      <div class="rank"><span class="r">5</span><span>이용 자격 · 채널 · 범위 고지 표준 양식</span></div>
+    </div>
+    <div class="card t2" style="align-self:start">
+      <div class="tag">결론</div>
+      <h3>새 상품이 아닌, 기존 MD 5종의 베리에이션</h3>
+      <p style="margin-top:8px">가격 유지 · 촬영 추가 없음 · 유료 추가는 재고 0의 1종</p>
+    </div>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>14</b> / 15</span></div>
+</section>
+
+<!-- 15 출처 -->
+<section class="slide src" id="p15">
+  <div class="sbar"><span class="chip-sec">SOURCE</span><span class="sec-r">출처</span></div>
+  <h2 class="ttl">출처</h2>
+  <p class="lead">공개 자료 기준 · 가격 · 원가 · 사양은 제안(안)</p>
+  <div class="body">
+    <ol>
+      <li>ATINY ZONE 운영 안내 (2025-03-14)<br><a href="https://ateez.bstage.in/contents/67d3a92d8cb61664a083d3dd" target="_blank" rel="noopener">ateez.bstage.in/contents/67d3a92d8cb61664a083d3dd</a></li>
+      <li>2024 팬미팅 MD · MEMBERSHIP ONLY 사전 주문 안내<br><a href="https://ateez.bstage.in/contents/667fc413bf788b155491ded4" target="_blank" rel="noopener">ateez.bstage.in/contents/667fc413bf788b155491ded4</a></li>
+      <li>ATINY MEMBERSHIP &amp; KIT 리뉴얼 안내 (2025-05-02)<br><a href="https://ateez.bstage.in/contents/68145551b293c42627d9e49e" target="_blank" rel="noopener">ateez.bstage.in/contents/68145551b293c42627d9e49e</a></li>
+      <li>TOKTOQ 앱 정보(멤버십 가격)<br><a href="https://apps.apple.com/kr/app/id6448908646" target="_blank" rel="noopener">apps.apple.com/kr/app/id6448908646</a></li>
+      <li>KQ × bemyfriends TOKTOQ 런칭<br><a href="https://bstage.in/article/bstage-owners-87-en" target="_blank" rel="noopener">bstage.in/article/bstage-owners-87-en</a></li>
+      <li>신규 팬 Q&amp;A(프롬 · POP · 키트)<br><a href="https://theqoo.net/3581844229" target="_blank" rel="noopener">theqoo.net/3581844229</a></li>
+      <li>DAWN:26 혜택 혼선 사과<br><a href="https://www.allkpop.com/article/2026/01/kq-entertainment-apologizes-for-confusion-over-benefits-at-2026-ateez-fan-meeting-dawn26" target="_blank" rel="noopener">allkpop.com/article/2026/01/kq-entertainment-apologizes-…</a></li>
+      <li>2027 [ZERO TO ALL] 인천 예매 안내<br><a href="https://nol.yanolja.com/ticket/products/26015983" target="_blank" rel="noopener">nol.yanolja.com/ticket/products/26015983</a></li>
+      <li>업계 팬클럽 부스 · LUCKY 운영 예시<br><a href="https://weverse.io/cortis/notice/37792" target="_blank" rel="noopener">weverse.io/cortis/notice/37792</a></li>
+    </ol>
+  </div>
+  <div class="foot"><span>Proposal Concept · Not Official</span><span class="pg"><b>15</b> / 15</span></div>
+</section>
+
+</main>
+<nav class="nav" aria-label="슬라이드 이동"><button id="prev" aria-label="이전">&lsaquo;</button><span id="cnt">01 / 15</span><button id="next" aria-label="다음">&rsaquo;</button></nav>
+<script>
+(()=>{
+ /* 탭 */
+ document.querySelectorAll('.rcol').forEach(c=>{
+  const b=[...c.querySelectorAll('.tabs button')],p=[...c.querySelectorAll('.panel')];
+  b.forEach((x,j)=>x.onclick=()=>{b.forEach((y,k)=>y.setAttribute('aria-selected',k===j));p.forEach((y,k)=>y.classList.toggle('on',k===j))});
+ });
+ /* 덱 */
+ const S=[...document.querySelectorAll('.slide')],N=S.length,root=document.documentElement;
+ const cnt=document.getElementById('cnt'),prev=document.getElementById('prev'),next=document.getElementById('next'),prog=document.getElementById('prog');
+ const mq=matchMedia('screen and (orientation:landscape) and (min-width:1200px) and (min-height:600px)');
+ const pad=n=>String(n).padStart(2,'0');
+ let i=0;
+ const fromHash=()=>{const m=location.hash.match(/^#p(\d{1,2})$/);return m?Math.min(N-1,Math.max(0,+m[1]-1)):0};
+ const fit=()=>root.style.setProperty('--k',Math.min((innerWidth-24)/1280,(innerHeight-72)/720));
+ function show(n,upd){
+  i=Math.max(0,Math.min(N-1,n));
+  S.forEach((s,j)=>s.classList.toggle('on',j===i));
+  cnt.textContent=pad(i+1)+' / '+N;prev.disabled=i===0;next.disabled=i===N-1;
+  prog.style.width=((i+1)/N*100)+'%';
+  if(upd&&location.hash!=='#'+S[i].id)history.replaceState(null,'','#'+S[i].id);
+ }
+ const deck=()=>mq.matches;
+ function apply(){fit();if(deck())show(fromHash(),false);}
+ (mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply));
+ addEventListener('resize',fit);
+ addEventListener('hashchange',()=>{if(deck())show(fromHash(),false)});
+ prev.onclick=()=>show(i-1,true);next.onclick=()=>show(i+1,true);
+ addEventListener('keydown',e=>{
+  if(!deck()||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.target.closest&&e.target.closest('.tabs'))return;
+  const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(i+1,true)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(i-1,true)}
+  else if(k==='Home'){show(0,true)}else if(k==='End'){show(N-1,true)}
+ });
+ let tx=0,ty=0;
+ addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+ addEventListener('touchend',e=>{if(!deck())return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)show(i+(dx<0?1:-1),true)},{passive:true});
+ apply();
+})();
+</script>
+</body>
+</html>
