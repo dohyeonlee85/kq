@@ -1,9 +1,0 @@
-/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-
-/md-shop/admin/*
-  X-Robots-Tag: noindex
-
-/*.pdf
-  Content-Disposition: inline
