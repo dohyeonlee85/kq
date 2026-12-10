@@ -125,7 +125,6 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
 .mem .f{display:block;font-size:13.5px;color:#333;margin:2px 0 4px}
 .mem .f::before{content:"사실 ";font-weight:600;color:var(--sub)}
 .mem em{display:block;font-style:normal;font-size:13.5px;color:var(--acc);font-weight:600}
-.mem em::before{content:"가설 · ";font-weight:600}
 .mem .off em{color:var(--sub)}
 .mem .off em::before{content:"방향 · "}
 .mrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;margin-top:14px;align-items:end;flex:1;min-height:0}
@@ -234,10 +233,12 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
 @media screen and (orientation:landscape) and (min-width:900px) and (min-height:500px){
   html,body{height:100%;overflow:hidden;background:#e9ebef}
   .deck{position:fixed;inset:0}
-  .slide{position:absolute;left:50%;top:calc(50% - 26px);transform:translate(-50%,-50%) scale(var(--k));display:none;box-shadow:0 2px 24px rgba(0,0,0,.08)}
+  .slide{position:absolute;left:50%;top:calc(50% - 30px);transform:translate(-50%,-50%) scale(var(--k));display:none;box-shadow:0 2px 24px rgba(0,0,0,.08)}
   .slide.on{display:flex}
-  .nav{display:flex;position:fixed;right:16px;bottom:14px;gap:6px;align-items:center;z-index:5;background:rgba(255,255,255,.92);border:1px solid var(--line);padding:4px 6px 4px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--sub)}
-  .nav button{appearance:none;border:0;background:transparent;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center}
+  .nav{display:flex;position:fixed;left:50%;bottom:12px;transform:translateX(-50%);gap:4px;align-items:center;z-index:5;background:rgba(255,255,255,.95);border:1px solid var(--line);padding:4px 8px;border-radius:999px;font-size:14px;font-weight:600;color:var(--sub)}
+  .nav span{min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
+  .nav button{appearance:none;border:0;background:transparent;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center}
+  .nav button:focus-visible{outline:2px solid var(--acc)}
   .nav button:hover{background:var(--soft)}
   .nav button:disabled{opacity:.3;cursor:default}
   .prog{position:fixed;left:0;top:0;height:3px;background:var(--acc);z-index:5;transition:width .25s}
@@ -377,7 +378,7 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
  <div class="sbar"><span class="chip-sec">PART 1 · ATEEZ</span><span class="pg"><b>04</b> / 12</span></div>
  <div class="side">
   <div style="display:flex;flex-direction:column;min-width:0">
-   <h2 class="ttl">콘텐츠는 이미 있고,<br>만날 도시도 정해져 있다</h2>
+   <h2 class="ttl">투어가 닿는 도시마다,<br>IP의 항구를 연다</h2>
    <p class="lead">2027 월드투어 <b>ZERO TO ALL</b> 공식 발표 도시 · 인천 NAVER ARENA at INSPIRE 3회 개막</p>
    <div class="city">
     <span class="on">인천</span><span>도쿄</span><span>고베</span><span>런던</span><span>리옹</span><span>베를린</span><span>크라쿠프</span><span>암스테르담</span><span>쾰른</span><span>앤트워프</span><span class="mute">북미 7~8월</span><span class="mute">남미 9월</span>
@@ -395,7 +396,7 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
 <!-- 05 Track 1 -->
 <section class="slide" id="p05" aria-label="05 Track 1">
  <div class="sbar"><span class="chip-sec">PART 1 · ATEEZ · TRACK 1</span><span class="pg"><b>05</b> / 12</span></div>
- <h2 class="ttl">이미 하는 사업은,<br>지역과 채널을 넓힌다</h2>
+ <h2 class="ttl">닻을 내린 도시마다,<br>같은 깃발을 건다</h2>
  <div class="body">
   <div class="side" style="grid-template-columns:minmax(0,1fr) 560px;flex:none;align-items:start">
    <div class="g1 t1list">
@@ -438,7 +439,6 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
    </div>
    <div style="display:grid;gap:12px;align-self:end">
     <div class="card fill"><div class="tag">연결 고리</div><p style="font-size:15px">2025 멤버별 솔로곡 = 그룹 앨범 수록곡이자 멤버 개인 콘텐츠. Track 2는 새로 만드는 사업이 아니라 앨범에서 이어지는 사업</p></div>
-    <div class="note">가설 = 아티스트와 협의 전 검토안</div>
    </div>
   </div>
  </div>
@@ -459,7 +459,7 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
    <div><h3>정산</h3><p>판매 보고 기준 로열티 정산, 종료 시 재고·사용 중지 처리</p></div>
   </div>
   <div class="ex">
-   <div class="l">적용 예 · 가설</div>
+   <div class="l">적용 예</div>
    <div class="r"><b>민기 FIX OFF 아트워크 × 투어 확정 도시 리테일 파트너</b>
     <div class="seq"><span>권리 확인</span><i>→</i><span>아티스트 협의</span><i>→</i><span>현지 리테일 제안</span><i>→</i><span>한정 상품 계약</span><i>→</i><span>샘플 승인</span><i>→</i><span>판매분 로열티 정산</span></div>
    </div>
@@ -495,7 +495,7 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
 <!-- 09 공백기 -->
 <section class="slide" id="p09" aria-label="09 공백기 운영">
  <div class="sbar"><span class="chip-sec">PART 1 · ATEEZ · 공백기</span><span class="pg"><b>09</b> / 12</span></div>
- <h2 class="ttl">입대 변수에도,<br>계약 구조가 맞춰 움직인다</h2>
+ <h2 class="ttl">활동 공백에도,<br>계약 구조가 맞춰 움직인다</h2>
  <div class="two" style="margin-top:14px">
   <div>
    <div class="colh">공백기 단계 · 전면 중단을 전제로 하지 않음</div>
@@ -512,13 +512,12 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
    <div class="rsp">
     <div><div class="k">Track 1</div><div class="v"><b>완전체 활동 축소 시</b>기존 앨범 아트워크·공식 캐릭터 IP 라이선스 유지·갱신</div></div>
     <div><div class="k t2">Track 2</div><div class="v"><b>활동 중 멤버</b>신규 협업 콘텐츠 계약</div></div>
-    <div><div class="k t2">Track 2</div><div class="v"><b>복무 중 멤버</b>기존 콘텐츠 라이선스만 유지</div></div>
+    <div><div class="k t2">Track 2</div><div class="v"><b>활동 제한 멤버</b>기존 콘텐츠 라이선스만 유지</div></div>
     <div><div class="k t2">Track 2</div><div class="v"><b>멤버 조합 상품</b>활동 멤버 확정 후 검토(후순위)</div></div>
    </div>
    <div class="card t2" style="margin-top:12px;padding:12px 16px"><div class="tag" style="margin-bottom:2px">보완 구조</div><p style="font-size:14.5px">Track 1 축소분 → Track 2 기존 콘텐츠 라이선스 + 투어 기간 도시 파트너 계약 갱신으로 보완</p></div>
   </div>
  </div>
- <div class="fn">기획 가정 · 2027년부터 멤버 8인 순차 입대 가능. 시점은 미확정.</div>
 </section>
 
 <!-- 10 로드맵 -->
@@ -534,9 +533,9 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
      <li><div><b>계약·출시</b><span>Track 1 앨범·캐릭터 IP / Track 2 아티스트 협의 완료 콘텐츠부터</span></div></li>
     </ol>
    </div>
-   <div><div class="ph2">구간 2 · 군 복무 공백기</div><h3>잇는다</h3>
+   <div><div class="ph2">구간 2 · 활동 공백기</div><h3>잇는다</h3>
     <ol style="counter-reset:r 3">
-     <li><div><b>공백기 운영</b><span>도시 파트너 계약 갱신, 복무 중 멤버 기존 콘텐츠 라이선스 유지</span></div></li>
+     <li><div><b>공백기 운영</b><span>도시 파트너 계약 갱신, 활동 제한 멤버 기존 콘텐츠 라이선스 유지</span></div></li>
     </ol>
     <p style="font-size:14px;color:var(--sub);margin-top:14px">기존 팬덤·음악·공연 사업 유지 우선. 개인 활동은 멤버별 역량·의사에 따라 선택 지원</p>
    </div>
@@ -616,14 +615,14 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
      <li>Kstyle · 윤호 Maison Kitsune 26SS</li>
     </ol>
    </div>
-   <div class="disc">본 제안서는 공개 자료 기반 개인 의견으로 작성한 KQ엔터 IP사업부 지원용 제안서. 이미지 권리는 각 권리자에 있음.<br><br><b style="color:var(--ink)">LEE DOHYEON</b></div>
+   <div class="disc">본 제안서는 공개 자료 기반 개인 의견으로 작성한 KQ엔터 IP사업부 지원용 제안서.</div>
   </div>
  </div>
 </section>
 
 </main>
 
-<nav class="nav" aria-label="쪽 이동"><span id="cnt">01 / 12</span><button id="prev" aria-label="이전 쪽">‹</button><button id="next" aria-label="다음 쪽">›</button></nav>
+<nav class="nav" aria-label="쪽 이동"><button id="prev" aria-label="이전 쪽">&lsaquo;</button><span id="cnt">01 / 12</span><button id="next" aria-label="다음 쪽">&rsaquo;</button></nav>
 
 <script>
 (()=>{
@@ -633,11 +632,11 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
  const pad=n=>String(n).padStart(2,'0');
  let i=0;
  const fromHash=()=>{const m=location.hash.match(/^#p(\d{1,2})$/);return m?Math.min(N-1,Math.max(0,+m[1]-1)):0};
- const fit=()=>root.style.setProperty('--k',Math.min((innerWidth-24)/1280,(innerHeight-64)/720));
+ const fit=()=>root.style.setProperty('--k',Math.min((innerWidth-24)/1280,(innerHeight-72)/720));
  function show(n,upd){
-  i=Math.max(0,Math.min(N-1,n));
+  i=((n%N)+N)%N;
   S.forEach((s,j)=>s.classList.toggle('on',j===i));
-  cnt.textContent=pad(i+1)+' / '+N;prev.disabled=i===0;next.disabled=i===N-1;
+  cnt.textContent=pad(i+1)+' / '+N;
   prog.style.width=((i+1)/N*100)+'%';
   if(upd&&location.hash!=='#'+S[i].id)history.replaceState(null,'','#'+S[i].id);
  }

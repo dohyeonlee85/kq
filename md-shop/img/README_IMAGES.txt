@@ -1,7 +1,7 @@
-[이미지 슬롯 규칙] 파일을 아래 이름으로 넣으면 자동 표시, 없으면 회색 슬롯 표시
-- img/hero.jpg            메인 배너 1600x700 (얼굴은 상단 1/3 안쪽 배치)
-- img/artists/ateez.jpg   아티스트 배너 1600x600
-- img/artists/xikers.jpg  아티스트 배너 1600x600
-- img/products/<상품ID>.jpg  상품 이미지 1000x1000 정사각
-  상품ID: a01 a02 a03 a04 a05 a06 a07 a08 x01 x02 x03 x04 x05
-배너는 object-position 상단 기준(center 25%)으로 잘려 얼굴 잘림 최소화
+[이미지 슬롯 규칙] 파일을 아래 이름으로 넣으면 자동 표시, 없으면 색 배경 슬롯 표시
+- img/banners/banner_01.jpg  메인 배너 1920x800 · 400KB 이하 · 이지웨어 목업 · 왼쪽 40% 글자 여백
+- img/banners/banner_02.jpg  메인 배너 1920x800 · ATEEZ 단체 사진 · 8인 얼굴 온전히 · 위아래 여백
+- img/banners/banner_03.jpg  메인 배너 1920x800 · 럭키드로우 목업/추상 그래픽 · 오른쪽 40% 글자 여백
+- img/artists/ateez.jpg, xikers.jpg  아티스트 배너
+- img/products/md_01~08_*.jpg  ATEEZ 제안 상품 8종 (md-proposal/images와 같은 파일)
+배너는 PC·모바일 같은 비율(1920:800) 축소 표시 · 잘림 없음
