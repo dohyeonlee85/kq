@@ -265,3 +265,12 @@ td input.trk{font:inherit;font-size:13px;border:1px solid var(--line);border-rad
 .tog::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
 .tog:checked{background:var(--acc2)}.tog:checked::after{left:19px}
 .swatch{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-right:6px}
+/* 배너 v3.1: 글자 패널 + 사진 영역 분리 · 사진은 비율 그대로(얼굴 잘림 · 글자 겹침 없음) */
+.bn{display:flex;align-items:stretch}
+.bn-left,.bn-top{flex-direction:row-reverse}
+.bn img{position:relative;inset:auto;flex:1;min-width:0;height:100%;object-fit:contain;background:#0b0e1a}
+.bn .bn-txt,.bn-left .bn-txt,.bn-right .bn-txt,.bn-top .bn-txt{position:relative;left:auto;right:auto;top:auto;transform:none;flex:0 0 34%;max-width:none;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:.6cqw;padding:0 3.4cqw;text-shadow:none}
+.bn-top .bn-txt b{font-size:max(18px,3.8cqw)}
+.bn-top .bn-txt span{font-size:max(12px,1.35cqw)}
+@media (max-width:600px){.bn .bn-txt{flex-basis:40%;padding:0 12px}.bn-txt b,.bn-top .bn-txt b{font-size:clamp(15px,5cqw,22px)}}
+.bn:has(img)::before{display:none}

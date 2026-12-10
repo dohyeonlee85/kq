@@ -73,13 +73,15 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
 /* 01 표지 */
 #p01{padding:0;color:#fff;background:#0b0f1c}
 #p01 .cv{position:absolute;inset:0}
-#p01 .cv img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
-#p01 .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,26,.92) 0%,rgba(8,12,26,.72) 36%,rgba(8,12,26,0) 64%)}
+#p01 .cv{left:500px;background:#0b0f1c}
+#p01 .cv img{width:100%;height:100%;object-fit:contain;object-position:center}
+#p01 .in{width:500px}
+#p01 .sbar{flex-direction:column;align-items:flex-start;gap:10px}
 #p01 .in{position:relative;z-index:1;padding:36px 64px;display:flex;flex-direction:column;height:100%}
 #p01 .chip-sec{border-color:rgba(255,255,255,.7)}
 #p01 .sec-r{color:rgba(255,255,255,.85)}
 #p01 .eyebrow{font-size:15px;font-weight:600;letter-spacing:.06em;color:#9fb6ff;margin-top:22px}
-#p01 h1{font-size:60px;font-weight:800;line-height:1.12;letter-spacing:-.035em;margin-top:12px;display:flex;align-items:stretch;gap:20px}
+#p01 h1{font-size:46px;font-weight:800;line-height:1.12;letter-spacing:-.035em;margin-top:12px;display:flex;align-items:stretch;gap:20px}
 #p01 h1::before{content:"";width:8px;background:var(--acc);flex:none}
 #p01 .sub{font-size:20px;font-weight:600;margin-top:14px;color:rgba(255,255,255,.92)}
 #p01 .by{margin-top:auto;font-size:15px;font-weight:600;letter-spacing:.03em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
@@ -245,7 +247,8 @@ body.sumpdf .jump,body.sumpdf .nav,body.sumpdf .prog,body.sumpdf .foot .pg{displ
   #p01 .in{padding:24px 22px 20px;height:auto}
   #p01 .by{margin-top:18px}
   #p01 h1{font-size:clamp(34px,8vw,52px)}
-  #p01 .cv{position:relative;order:2;inset:auto}
+  #p01 .cv{position:relative;order:2;inset:auto;left:auto}
+  #p01 .in{width:auto}
   #p01 .cv img{height:auto}
   #p01 .cv::after{display:none}
   #p01 .foot{position:static;order:3;padding:14px 22px;color:var(--sub);background:#fff}
