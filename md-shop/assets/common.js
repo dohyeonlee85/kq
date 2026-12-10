@@ -105,7 +105,11 @@
       h += '</div><div class="ctl" role="group" aria-label="Currency">';
       curs.forEach(function (c) { h += '<button type="button" data-cur="' + c + '" class="' + (App.cur === c ? 'on' : '') + '">' + c + '</button>'; });
       h += '</div>';
+      h += '<select class="ctl-m" data-sl aria-label="Language">' + langs.map(function (l) { return '<option value="' + l[0] + '"' + (App.lang === l[0] ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('') + '</select>';
+      h += '<select class="ctl-m" data-sc aria-label="Currency">' + curs.map(function (c) { return '<option value="' + c + '"' + (App.cur === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>';
       setTimeout(function () {
+        document.querySelectorAll('[data-sl]').forEach(function (s) { s.onchange = function () { App.lang = s.value; S.set('md_lang', App.lang); document.documentElement.lang = App.lang; onChange(); }; });
+        document.querySelectorAll('[data-sc]').forEach(function (s) { s.onchange = function () { App.cur = s.value; S.set('md_cur', App.cur); onChange(); }; });
         document.querySelectorAll('[data-lang]').forEach(function (b) { b.onclick = function () { App.lang = b.dataset.lang; S.set('md_lang', App.lang); document.documentElement.lang = App.lang; onChange(); }; });
         document.querySelectorAll('[data-cur]').forEach(function (b) { b.onclick = function () { App.cur = b.dataset.cur; S.set('md_cur', App.cur); onChange(); }; });
       });

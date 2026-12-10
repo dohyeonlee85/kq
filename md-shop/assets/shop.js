@@ -106,7 +106,7 @@
 
   /* ── 화면 ── */
   function home() {
-    return '<h2 class="sec">' + t('mdshop') + '</h2>' + shopList(MD.products, true) +
+    return '<div class="hlist">' + shopList(MD.products, true) + '</div>' +
       '<h2 class="sec">' + t('events') + '</h2>' + eventCards();
   }
   function artist(id) {
@@ -201,18 +201,16 @@
   function render() {
     var r = route();
     clearInterval(timer);
-    document.getElementById('concept').innerHTML = '<span>' + t('banner') + '</span><a href="admin/">' + t('adminLink') + ' →</a>';
-    document.getElementById('notice').textContent = L(MD.notice);
     var nav = '';
     MD.artists.forEach(function (a) { nav += '<a href="#/artist/' + a.id + '" class="' + (r.p === 'artist' && r.id === a.id ? 'on' : '') + '">' + a.name + '</a>'; });
     nav += '<a href="#/my" class="' + (r.p === 'my' ? 'on' : '') + '">' + t('my') + '</a>';
-    document.getElementById('head').innerHTML = (window.KQ_HOME ? window.KQ_HOME() : '') + '<a class="logo" href="#/">MD SHOP<small>DEMO</small></a><nav class="main">' + nav + '</nav>' +
-      '<div class="tools">' + App.controls(render) + '<a class="cartbtn" href="#/cart">' + t('cart') + '<b>' + count() + '</b></a></div>';
+    document.getElementById('head').innerHTML = (window.KQ_HOME ? window.KQ_HOME() : '') + '<a class="logo" href="#/">MD SHOP</a><nav class="main">' + nav + '</nav>' +
+      '<div class="tools">' + App.controls(render) + '<a class="cartbtn" href="#/cart" aria-label="' + t('cart') + '"><svg class="cart-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.1 12.5H6.6L5.5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="ct">' + t('cart') + '</span><b>' + count() + '</b></a></div>';
     document.getElementById('hero').innerHTML = r.p === '' ? bannerHTML() : r.p === 'artist' && App.artist(r.id) ? artistBanner(r.id) : '';
     var app = document.getElementById('app');
-    app.innerHTML = r.p === 'artist' ? artist(r.id) : r.p === 'cat' ? catView(r.id) : r.p === 'product' ? detail(r.id) : r.p === 'event' ? eventView(r.id) :
-      r.p === 'cart' ? cartView() : r.p === 'my' ? myView() : home();
-    document.getElementById('foot').innerHTML = 'Portfolio Concept · Not Official';
+    app.innerHTML = (r.p === 'cart' || r.p === 'product' ? '<p class="shipnote" role="note">' + esc(L(MD.notice)) + '</p>' : '') + (r.p === 'artist' ? artist(r.id) : r.p === 'cat' ? catView(r.id) : r.p === 'product' ? detail(r.id) : r.p === 'event' ? eventView(r.id) :
+      r.p === 'cart' ? cartView() : r.p === 'my' ? myView() : home());
+    document.getElementById('foot').innerHTML = '<span>' + t('banner') + '</span><a href="admin/">' + t('adminLink') + ' →</a>';
     if (r.p === '' || r.p === 'artist') bannerBind();
     bind(r);
   }

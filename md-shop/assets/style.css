@@ -287,3 +287,88 @@ td input.trk{font:inherit;font-size:13px;border:1px solid var(--line);border-rad
 .bn::before{display:none}
 .bn:not(:has(img)){flex-direction:row}
 .bn:not(:has(img)) .bn-txt{flex-basis:auto;padding:0 9cqw}
+
+/* ── v4 (2026-12-11): 상단 비공식 띠 삭제 → 하단 1회 · 모바일 헤더 · 배너 · 대분류 1줄 · 폰트 · 여백 ── */
+.ctl-m,.cart-ic{display:none}
+.shipnote{background:#eef2fd;color:#1f3a8a;font-size:13px;font-weight:600;line-height:1.5;padding:9px 12px;border-radius:8px;margin:16px 0 0}
+.hlist{margin-top:28px}
+footer.ft .wrap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+footer.ft a,.afoot a{color:var(--ink);font-weight:600;text-decoration:underline;white-space:nowrap}
+.afoot{border-top:1px solid var(--line);background:#fff;color:var(--sub);font-size:13px;line-height:1.6;padding:16px 28px 28px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.afoot .lk{display:inline-flex;gap:12px}
+.tabs{overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+@media (max-width:600px){
+  body{font-size:15px;line-height:1.55}
+  /* 헤더: 1줄(홈·로고·언어·통화·장바구니) + 1줄(메뉴) */
+  header.top .wrap{min-height:0;gap:4px 6px;padding-top:8px;padding-bottom:4px;flex-wrap:wrap}
+  header.top .kqhome{font-size:0;gap:0;padding:7px 10px}
+  header.top .kqhome::before{content:"← KQ";font-size:12px;letter-spacing:.02em}
+  .logo{font-size:16px}
+  .tools{margin-left:auto;gap:4px;flex-wrap:nowrap}
+  .tools .ctl{display:none}
+  .ctl-m{display:inline-block;font-size:13px;font-weight:600;min-height:34px;padding:4px 2px;border-radius:8px;color:var(--ink)}
+  .cartbtn{padding:0 7px;min-height:34px}
+  .cartbtn .ct{display:none}
+  .cart-ic{display:block;width:20px;height:20px}
+  .cartbtn b{margin-left:4px;font-size:11px;padding:0 6px}
+  nav.main{gap:2px;margin:0 -8px}
+  nav.main a{padding:6px 8px;font-size:15px}
+  /* 메인 배너: 높이 확대 · 사진 위(비율 유지, 잘림 없음) · 글자 아래 */
+  .bnr{aspect-ratio:5/4}
+  .bnr:has(.bn-ev){aspect-ratio:16/9}
+  .bn,.bn-left,.bn-top,.bn-right{flex-direction:column}
+  .bn img{flex:1 1 0;width:100%;height:auto;min-height:0}
+  .bn .bn-txt,.bn-left .bn-txt,.bn-right .bn-txt,.bn-top .bn-txt{flex:0 0 auto;padding:12px 16px 24px;gap:2px}
+  .bn-txt small{font-size:11px}
+  .bn-txt b,.bn-top .bn-txt b{font-size:21px}
+  .bn-dots{bottom:8px}
+  /* 아티스트 · 대분류: 한 줄 */
+  .hlist{margin-top:18px}
+  .tabs{flex-wrap:nowrap;gap:4px;margin:0 0 14px}
+  .tabs button{flex:1 0 auto;padding:0 6px;font-size:13px;min-height:36px;white-space:nowrap}
+  .tabs.sub{margin-bottom:8px}
+  .tabs.sub button{min-height:34px;font-size:13px;padding:0 6px}
+  /* 상품 · 본문 */
+  h2.sec{font-size:20px;margin:28px 0 12px}
+  .grid{gap:18px 10px}
+  .pcard .nm{font-size:14px;margin-top:8px}
+  .pcard .ar{font-size:12px}
+  .pcard .pr{font-size:15px}
+  .pcard .sm{font-size:12px}
+  .badge{font-size:11px;padding:1px 6px}
+  .pcard .slot .badge{left:8px;top:8px}
+  .ev{padding:16px;gap:8px}.ev b{font-size:17px}.ev dl{font-size:13px}
+  .detail h1{font-size:22px}.detail .copy{font-size:15px}.detail .pr{font-size:22px;margin:4px 0 14px}
+  .box{padding:14px 16px}
+  .btn{height:46px;font-size:15px;padding:0 18px}
+  footer.ft{margin-top:40px;padding:18px 0 28px;font-size:12px;line-height:1.6}
+  /* ADMIN */
+  .admin{min-height:0}
+  .side{padding:8px 12px;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5}
+  .side::-webkit-scrollbar{display:none}
+  .side .logo{width:auto;font-size:15px;margin:0 6px 0 0}
+  .side a{padding:6px 10px;font-size:13px;white-space:nowrap;margin:0}
+  .amain{padding:12px 12px 24px}
+  .abar{margin-bottom:12px;gap:8px}
+  .abar h1{font-size:20px;line-height:1.3}
+  .abar .tools{margin-left:0}
+  .kpis{gap:8px}
+  .kpi{padding:10px 12px}
+  .kpi span{font-size:12px}
+  .kpi b{font-size:18px}
+  .two{gap:10px;margin-top:10px}
+  .panel{padding:12px}
+  .panel h2{font-size:15px;margin:0 0 8px}
+  .panel h2 .btn{height:32px!important;font-size:12px!important;padding:0 10px!important}
+  table{font-size:12.5px}
+  th,td{padding:7px 5px}
+  th{font-size:11.5px;white-space:normal;line-height:1.3}
+  td.nm{min-width:108px;line-height:1.4}
+  .st{font-size:11px;padding:1px 6px}
+  .list li{font-size:13px;padding:6px 0}
+  .abtns .btn,.bulk .btn{height:32px;font-size:12px;padding:0 10px}
+  .filters .tabs button{min-height:32px;font-size:12.5px;padding:0 8px}
+  .afoot{padding:14px 12px 24px;font-size:12px}
+}
+@media print{.afoot{border:0}}

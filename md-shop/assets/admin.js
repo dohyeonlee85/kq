@@ -162,8 +162,8 @@
     var r = (location.hash || '#/').slice(2);
     var pages = [['', 'dashboard'], ['products', 'inventory'], ['orders', 'orders'], ['making', 'making'], ['returns', 'returns'], ['banners', 'bannersAdm']];
     var cur = pages.filter(function (p) { return p[0] === r; })[0] || pages[0];
-    document.getElementById('concept').innerHTML = '<span>' + t('banner') + '</span><a href="../../">← Portfolio</a><a href="../">' + t('shopLink') + ' →</a>';
-    document.getElementById('side').innerHTML = '<a class="logo" href="#/">MD ADMIN<small>DEMO</small></a>' +
+    document.getElementById('concept').innerHTML = '<span>' + t('banner') + '</span><span class="lk"><a href="../../">← Portfolio</a><a href="../">' + t('shopLink') + ' →</a></span>';
+    document.getElementById('side').innerHTML = '<a class="logo" href="#/">MD ADMIN</a>' +
       pages.map(function (p) { return '<a href="#/' + p[0] + '" class="' + (p === cur ? 'on' : '') + '">' + t(p[1]) + '</a>'; }).join('');
     var body = { products: products, orders: ordersView, making: makingView, returns: returnsView, banners: bannersView }[cur[0]];
     document.getElementById('app').innerHTML = '<div class="abar"><div><h1>' + t(cur[1]) + '</h1><span class="demo" style="margin-left:0">' + t('demoData') + '</span></div><div class="tools">' + App.controls(render) + '</div></div>' + (body ? body() : dashboard());
