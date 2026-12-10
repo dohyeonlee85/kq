@@ -274,3 +274,16 @@ td input.trk{font:inherit;font-size:13px;border:1px solid var(--line);border-rad
 .bn-top .bn-txt span{font-size:max(12px,1.35cqw)}
 @media (max-width:600px){.bn .bn-txt{flex-basis:40%;padding:0 12px}.bn-txt b,.bn-top .bn-txt b{font-size:clamp(15px,5cqw,22px)}}
 .bn:has(img)::before{display:none}
+/* 아티스트 이벤트 배너 (색 배경 + 글자) */
+.bn-ev{background:var(--ev);align-items:center}
+.ev-in{display:flex;flex-direction:column;gap:.7cqw;padding:0 9cqw;max-width:100%}
+.ev-in small{font-size:max(11px,1.2cqw);font-weight:700;letter-spacing:.06em;opacity:.85}
+.ev-in b{font-size:max(19px,3.6cqw);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.ev-in span{font-size:max(12px,1.45cqw);font-weight:600;opacity:.95}
+.ev-in em{font-style:normal;font-weight:700;font-size:max(12px,1.3cqw);margin-top:.8cqw}
+.ahead{font-size:30px;margin:28px 0 0;line-height:1.2;display:flex;flex-direction:column;gap:2px}
+.ahead small{font-size:16px;color:var(--sub);font-weight:600}
+@media (max-width:600px){.ev-in{padding:0 16px}.ev-in .c,.ev-in em{display:none}.ahead{font-size:24px}}
+.bn::before{display:none}
+.bn:not(:has(img)){flex-direction:row}
+.bn:not(:has(img)) .bn-txt{flex-basis:auto;padding:0 9cqw}

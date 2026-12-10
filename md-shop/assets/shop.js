@@ -13,23 +13,25 @@
   function price(p) { return p.free ? t('freeEntry') : money(p.price); }
 
   /* ── 배너: 3장 무한 루프 2.5초 · 마우스 올림 · 터치 시 일시정지 ── */
-  function bannerHTML() {
-    var list = MD.banners.filter(function (b) { return b.on; });
-    if (!list.length) return '';
-    function slide(b, clone) {
-      return '<a class="bn bn-' + b.side + '" href="' + b.href + '"' + (clone ? ' tabindex="-1" aria-hidden="true"' : '') + ' data-label="' + esc(b.img.split('/').pop()) + '">' +
-        '<img src="' + b.img + '" alt="" onerror="this.remove()"><span class="bn-txt"><small>' + esc(L(b.kicker)) + '</small><b>' + esc(L(b.title)) + '</b><span>' + esc(L(b.sub)) + '</span></span></a>';
-    }
-    var h = '<section class="bnr" aria-roledescription="carousel" aria-label="Main banner"><div class="bn-track">';
-    list.forEach(function (b) { h += slide(b); });
-    h += slide(list[0], true) + '</div>';
-    if (list.length > 1) {
-      h += '<button type="button" class="bn-arw prev" aria-label="Previous">&lsaquo;</button><button type="button" class="bn-arw next" aria-label="Next">&rsaquo;</button><div class="bn-dots">';
-      list.forEach(function (b, i) { h += '<button type="button" aria-label="' + (i + 1) + '" data-dot="' + i + '"></button>'; });
-      h += '</div>';
-    }
-    return h + '</section>';
+  function slide(b, clone) {
+    return '<a class="bn bn-' + b.side + '" href="' + b.href + '"' + (clone ? ' tabindex="-1" aria-hidden="true"' : '') + ' data-label="' + esc(b.img.split('/').pop()) + '">' +
+      '<img src="' + b.img + '" alt="" onerror="this.remove()"><span class="bn-txt"><small>' + esc(L(b.kicker)) + '</small><b>' + esc(L(b.title)) + '</b><span>' + esc(L(b.sub)) + '</span></span></a>';
   }
+  function evSlide(e, clone) {
+    return '<a class="bn bn-ev" href="#/event/' + e.id + '" style="--ev:' + e.color + '"' + (clone ? ' tabindex="-1" aria-hidden="true"' : '') + '>' +
+      '<span class="ev-in"><small>' + esc(App.artist(e.artist).name) + ' · ' + t('event').toUpperCase() + '</small><b>' + esc(L(e.title)) + '</b>' +
+      '<span>' + t('period') + ' ' + e.period + ' · ' + t('announce') + ' ' + e.announce + '</span><span class="c">' + esc(L(e.cond)) + '</span><em>' + t('viewEvent') + ' →</em></span></a>';
+  }
+  function carousel(list, fn, label) {
+    if (!list.length) return '';
+    var h = '<section class="bnr" aria-roledescription="carousel" aria-label="' + esc(label) + '"><div class="bn-track">' + list.map(function (x) { return fn(x); }).join('');
+    if (list.length < 2) return h + '</div></section>';
+    h += fn(list[0], true) + '</div><button type="button" class="bn-arw prev" aria-label="Previous">&lsaquo;</button><button type="button" class="bn-arw next" aria-label="Next">&rsaquo;</button><div class="bn-dots">';
+    list.forEach(function (x, i) { h += '<button type="button" aria-label="' + (i + 1) + '" data-dot="' + i + '"></button>'; });
+    return h + '</div></section>';
+  }
+  function bannerHTML() { return carousel(MD.banners.filter(function (b) { return b.on; }), slide, 'Main banner'); }
+  function artistBanner(id) { return carousel(MD.events.filter(function (e) { return e.on && e.artist === id; }), evSlide, 'Artist events'); }
   function bannerBind() {
     var root = document.querySelector('.bnr'); if (!root) return;
     var track = root.querySelector('.bn-track'), dots = root.querySelectorAll('[data-dot]'), n = dots.length, i = 0, paused = false, busy = false;
@@ -109,8 +111,7 @@
   }
   function artist(id) {
     var a = App.artist(id); if (!a) return '<p class="emptyc">' + t('notFound') + '</p>';
-    return '<section class="abanner" style="--acc:' + a.accent + '">' + App.img('img/artists/' + a.id + '.jpg', 'img/artists/' + a.id + '.jpg') +
-      '<div class="txt"><h1>' + a.name + '</h1><p>' + esc(L(a.tag)) + '</p></div></section><h2 class="sec">' + t('products') + '</h2>' +
+    return '<h1 class="ahead">' + a.name + '<small>' + esc(L(a.tag)) + '</small></h1><h2 class="sec">' + t('products') + '</h2>' +
       shopList(MD.products.filter(function (p) { return p.artist === id; }));
   }
   function catView(c) {
@@ -207,12 +208,12 @@
     nav += '<a href="#/my" class="' + (r.p === 'my' ? 'on' : '') + '">' + t('my') + '</a>';
     document.getElementById('head').innerHTML = '<a class="logo" href="#/">MD SHOP<small>DEMO</small></a><nav class="main">' + nav + '</nav>' +
       '<div class="tools">' + App.controls(render) + '<a class="cartbtn" href="#/cart">' + t('cart') + '<b>' + count() + '</b></a></div>';
-    document.getElementById('hero').innerHTML = r.p === '' ? bannerHTML() : '';
+    document.getElementById('hero').innerHTML = r.p === '' ? bannerHTML() : r.p === 'artist' && App.artist(r.id) ? artistBanner(r.id) : '';
     var app = document.getElementById('app');
     app.innerHTML = r.p === 'artist' ? artist(r.id) : r.p === 'cat' ? catView(r.id) : r.p === 'product' ? detail(r.id) : r.p === 'event' ? eventView(r.id) :
       r.p === 'cart' ? cartView() : r.p === 'my' ? myView() : home();
     document.getElementById('foot').innerHTML = 'Portfolio Concept · Not Official';
-    if (r.p === '') bannerBind();
+    if (r.p === '' || r.p === 'artist') bannerBind();
     bind(r);
   }
   function bind(r) {
