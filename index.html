@@ -24,10 +24,22 @@ html,body{margin:0;background:#fff;color:var(--n3);font-family:Pretendard,"Apple
 a{color:inherit;text-decoration:none}
 h1,h2,p{margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header.wrap{padding-top:32px;padding-bottom:36px}
-.eyebrow{font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--n2)}
-h1{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:6px;color:var(--n3)}
-h1 .en{color:var(--n2);font-weight:700;margin-left:.3em}
+header.wrap{padding-top:28px;padding-bottom:16px}
+h1.eyebrow{font-size:14px;font-weight:700;letter-spacing:.05em;line-height:1.5;color:var(--n2)}
+h1.eyebrow .nm{color:var(--n3)}
+.film{padding-bottom:40px}
+.film .v{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0;border-radius:16px;overflow:hidden;background:var(--n4);cursor:pointer}
+.film .v img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.film .v:hover img{transform:scale(1.015)}
+.film .v .pl{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(20,33,71,.3);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.film .v:hover .pl{transform:scale(1.08)}
+.film .v .pl svg{margin-left:5px}
+.film .v:focus-visible{outline:3px solid var(--n2);outline-offset:3px}
+.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film .cap{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;margin-top:12px;font-size:15px;font-weight:600;color:var(--n2)}
+.film .cap b{color:var(--n3);font-weight:800;letter-spacing:.04em}
+.film .url{display:none}
+.tag .no{color:var(--n3);font-weight:800;margin-right:6px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:48px}
 .card{position:relative;border:1px solid var(--n1);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:box-shadow .2s,transform .2s,border-color .2s;cursor:pointer}
 .card:hover{border-color:var(--n2);transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,33,71,.12)}
@@ -57,20 +69,26 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .ct a:hover{text-decoration:underline;text-underline-offset:3px}
 @media (hover:none){.acts a.sub .ext{opacity:1;width:auto}}
 @media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){header.wrap{padding-top:24px;padding-bottom:24px}h1 .en{display:block;margin-left:0;font-size:.62em}.grid{grid-template-columns:1fr;gap:18px}.thumb{aspect-ratio:16/9}.thumb img.t{object-position:top center}footer .wrap{flex-direction:column;align-items:flex-start}}
-@media print{@page{size:A4;margin:14mm}.card{break-inside:avoid;box-shadow:none!important;transform:none!important}.grid{grid-template-columns:repeat(2,1fr)}.thumb img{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:640px){header.wrap{padding-top:20px;padding-bottom:12px}h1.eyebrow{font-size:13px}.film{padding-bottom:28px}.film .v{border-radius:12px}.film .v .pl{width:60px;height:60px;margin:-30px 0 0 -30px}.film .v .pl svg{width:22px;height:22px}.film .cap{flex-direction:column;font-size:14px}.grid{grid-template-columns:1fr;gap:18px}.thumb{aspect-ratio:16/9}.thumb img.t{object-position:top center}footer .wrap{flex-direction:column;align-items:flex-start}}
+@media print{@page{size:A4;margin:14mm}.film{break-inside:avoid;padding-bottom:20px}.film .v{-webkit-print-color-adjust:exact;print-color-adjust:exact}.film .pl,.film .hint{display:none!important}.film .url{display:inline}.card{break-inside:avoid;box-shadow:none!important;transform:none!important}.grid{grid-template-columns:repeat(2,1fr)}.thumb img{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <header class="wrap">
-  <p class="eyebrow">KQ ENTERTAINMENT 직무지원 포트폴리오</p>
-  <h1>이도현<span class="en">LEE DOHYEON</span></h1>
+  <h1 class="eyebrow">KQ ENTERTAINMENT · MD사업팀 / IP사업부 직무지원 포트폴리오 · <span class="nm">이도현</span></h1>
 </header>
+<section class="wrap film" aria-label="INTRO FILM">
+  <button class="v" id="film" type="button" aria-label="INTRO FILM 재생 (YouTube)">
+    <img src="https://i.ytimg.com/vi/0WFU6Tz1FiE/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0WFU6Tz1FiE/hqdefault.jpg'">
+    <span class="pl"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M6 4l15 8-15 8z" fill="#1E2F5C"/></svg></span>
+  </button>
+  <p class="cap"><span><b>INTRO FILM</b> · 기획·편집 본인 제작</span><span class="hint">▶ 눌러서 재생 · 소리 켜고 감상</span><span class="url">youtu.be/0WFU6Tz1FiE</span></p>
+</section>
 <main class="wrap grid">
   <article class="card">
     <a class="thumb" href="md-proposal/" tabindex="-1" aria-hidden="true"><img src="md-proposal/og.jpg" alt="" loading="lazy"></a>
     <div class="in">
-      <span class="tag">MD사업팀 · MD PROPOSAL</span>
+      <span class="tag"><span class="no">01</span>MD사업팀 · MD PROPOSAL</span>
       <h2>새로 만들고,<br>다시 보게 만든다</h2>
       <p>신규 3종 + 기존 MD 베리에이션 5종 · 19쪽</p>
       <div class="acts"><a class="main stretch" href="md-proposal/">제안서 보기</a></div>
@@ -79,7 +97,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <article class="card">
     <a class="thumb" href="ip-proposal/" tabindex="-1" aria-hidden="true"><img src="ip-proposal/img/web/cover_artist.jpg" alt="" loading="lazy"></a>
     <div class="in">
-      <span class="tag">IP사업부 · IP PROPOSAL</span>
+      <span class="tag"><span class="no">02</span>IP사업부 · IP PROPOSAL</span>
       <h2>ATEEZ는 넓히고,<br>xikers는 다진다</h2>
       <p>글로벌 IP 투트랙 사업 제안 · 12쪽 + 상세제안서</p>
       <div class="acts"><a class="main stretch" href="ip-proposal/">제안서 보기</a><a class="sub" href="ip-proposal/LEE_DOHYEON_KQ_IP_Proposal_Detail.pdf" target="_blank" rel="noopener" data-tip="PDF · 새 창"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>상세제안서 PDF<span class="ext">↗</span></a></div>
@@ -88,7 +106,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <article class="card">
     <a class="thumb" href="md-shop/" tabindex="-1" aria-hidden="true"><img class="t" src="md-shop/thumb-hub.jpg" alt="" loading="lazy"></a>
     <div class="in">
-      <span class="tag">MD SHOP · DEMO</span>
+      <span class="tag"><span class="no">03</span>MD SHOP · DEMO</span>
       <h2>제안 상품을<br>쇼핑몰 화면으로</h2>
       <p>한·영 2개 언어, 원·달러·엔 3개 통화, 주문 조회·관리자 화면 포함</p>
       <div class="acts"><a class="main stretch" href="md-shop/">SHOP 보기</a><a class="sub" href="md-shop/admin/" data-tip="관리자 데모 화면"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>ADMIN 보기<span class="ext">↗</span></a></div>
@@ -96,7 +114,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </article>
 </main>
 <footer><div class="wrap">
-  <span>Proposal Concept · Not Official</span>
+  <span>LEE DOHYEON · Proposal Concept · Not Official</span>
   <span class="ct"><a id="mail" href="#">E-mail</a><a id="tel" href="#">Mobile</a></span>
 </div></footer>
 <script>
@@ -105,6 +123,14 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   var m=document.getElementById('mail'), p=document.getElementById('tel');
   m.href='mailto:'+e; m.textContent=e;
   p.href='tel:'+t.join(''); p.textContent=t.join('-');
+  var f=document.getElementById('film');
+  f.addEventListener('click',function(){
+    var i=document.createElement('iframe');
+    i.src='https://www.youtube-nocookie.com/embed/0WFU6Tz1FiE?autoplay=1&rel=0&playsinline=1';
+    i.title='INTRO FILM'; i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen=true;
+    var w=document.createElement('div'); w.className='v'; w.style.cursor='default'; w.appendChild(i);
+    f.parentNode.replaceChild(w,f);
+  });
 })();
 </script>
 </body>
