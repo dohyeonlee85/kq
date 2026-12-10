@@ -201,12 +201,12 @@
   function render() {
     var r = route();
     clearInterval(timer);
-    document.getElementById('concept').innerHTML = '<span>' + t('banner') + '</span><a href="../">← Portfolio</a><a href="admin/">' + t('adminLink') + ' →</a>';
+    document.getElementById('concept').innerHTML = '<span>' + t('banner') + '</span><a href="admin/">' + t('adminLink') + ' →</a>';
     document.getElementById('notice').textContent = L(MD.notice);
     var nav = '';
     MD.artists.forEach(function (a) { nav += '<a href="#/artist/' + a.id + '" class="' + (r.p === 'artist' && r.id === a.id ? 'on' : '') + '">' + a.name + '</a>'; });
     nav += '<a href="#/my" class="' + (r.p === 'my' ? 'on' : '') + '">' + t('my') + '</a>';
-    document.getElementById('head').innerHTML = '<a class="logo" href="#/">MD SHOP<small>DEMO</small></a><nav class="main">' + nav + '</nav>' +
+    document.getElementById('head').innerHTML = (window.KQ_HOME ? window.KQ_HOME() : '') + '<a class="logo" href="#/">MD SHOP<small>DEMO</small></a><nav class="main">' + nav + '</nav>' +
       '<div class="tools">' + App.controls(render) + '<a class="cartbtn" href="#/cart">' + t('cart') + '<b>' + count() + '</b></a></div>';
     document.getElementById('hero').innerHTML = r.p === '' ? bannerHTML() : r.p === 'artist' && App.artist(r.id) ? artistBanner(r.id) : '';
     var app = document.getElementById('app');

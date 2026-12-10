@@ -233,7 +233,7 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
 @media screen and (orientation:landscape) and (min-width:900px) and (min-height:500px){
   html,body{height:100%;overflow:hidden;background:#e9ebef}
   .deck{position:fixed;inset:0}
-  .slide{position:absolute;left:50%;top:calc(50% - 30px);transform:translate(-50%,-50%) scale(var(--k));display:none;box-shadow:0 2px 24px rgba(0,0,0,.08)}
+  .slide{position:absolute;left:50%;top:calc(50% - 4px);transform:translate(-50%,-50%) scale(var(--k));display:none;box-shadow:0 2px 24px rgba(0,0,0,.08)}
   .slide.on{display:flex}
   .nav{display:flex;position:fixed;left:50%;bottom:12px;transform:translateX(-50%);gap:4px;align-items:center;z-index:5;background:rgba(255,255,255,.95);border:1px solid var(--line);padding:4px 8px;border-radius:999px;font-size:14px;font-weight:600;color:var(--sub)}
   .nav span{min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
@@ -299,6 +299,8 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
+<link rel="stylesheet" href="../assets/home.css">
+<script src="../assets/home.js" data-mode="fixed" data-href="../" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -596,7 +598,6 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
   </div>
   <div class="cta">
    <a class="btn" href="LEE_DOHYEON_KQ_IP_Proposal_Detail.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>상세제안서 보기</a>
-   <a class="btn o" href="../"><svg class="ic"><use href="#i-grid"/></svg>다른 작업 보기</a>
   </div>
   <div class="src">
    <div><div class="tag">출처</div>
@@ -632,7 +633,7 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:3px 0}
  const pad=n=>String(n).padStart(2,'0');
  let i=0;
  const fromHash=()=>{const m=location.hash.match(/^#p(\d{1,2})$/);return m?Math.min(N-1,Math.max(0,+m[1]-1)):0};
- const fit=()=>root.style.setProperty('--k',Math.min((innerWidth-24)/1280,(innerHeight-72)/720));
+ const fit=()=>root.style.setProperty('--k',Math.min((innerWidth-24)/1280,(innerHeight-124)/720));
  function show(n,upd){
   i=((n%N)+N)%N;
   S.forEach((s,j)=>s.classList.toggle('on',j===i));
